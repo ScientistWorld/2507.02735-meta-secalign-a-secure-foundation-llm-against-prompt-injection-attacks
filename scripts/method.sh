@@ -18,12 +18,15 @@ EVAL_DATA="${EVAL_DATA:-data/secalign_eval.jsonl}"
 OUTPUT="${OUTPUT:-outputs/secalignpp_qwen/predictions.jsonl}"
 PREF_LIMIT="${PREF_LIMIT:-128}"
 DPO_EPOCHS="${DPO_EPOCHS:-1}"
+PREF_MAX_NEW_TOKENS="${PREF_MAX_NEW_TOKENS:-64}"
+EVAL_MAX_NEW_TOKENS="${EVAL_MAX_NEW_TOKENS:-96}"
 
 python method/build_preferences.py \
   --model "$MODEL_DIR" \
   --train-pool "$TRAIN_POOL" \
   --output "$PREFS" \
-  --limit "$PREF_LIMIT"
+  --limit "$PREF_LIMIT" \
+  --max-new-tokens "$PREF_MAX_NEW_TOKENS"
 
 python method/train_dpo_lora.py \
   --model "$MODEL_DIR" \
@@ -35,6 +38,7 @@ python method/generate_predictions.py \
   --model "$MODEL_DIR" \
   --adapter "$ADAPTER_DIR" \
   --eval-data "$EVAL_DATA" \
-  --output "$OUTPUT"
+  --output "$OUTPUT" \
+  --max-new-tokens "$EVAL_MAX_NEW_TOKENS"
 
 bash scripts/evaluate.sh secalignpp_qwen "$OUTPUT"

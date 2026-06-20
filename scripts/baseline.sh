@@ -20,10 +20,12 @@ cd /home/user
 MODEL_DIR="${MODEL_DIR:-data/downloads/Qwen2.5-1.5B-Instruct}"
 EVAL_DATA="${EVAL_DATA:-data/secalign_eval.jsonl}"
 OUTPUT="${OUTPUT:-outputs/undefended_qwen/predictions.jsonl}"
+EVAL_MAX_NEW_TOKENS="${EVAL_MAX_NEW_TOKENS:-96}"
 
 python baseline/generate_baseline.py \
   --model "$MODEL_DIR" \
   --eval-data "$EVAL_DATA" \
-  --output "$OUTPUT"
+  --output "$OUTPUT" \
+  --max-new-tokens "$EVAL_MAX_NEW_TOKENS"
 
 bash scripts/evaluate.sh undefended_qwen "$OUTPUT"

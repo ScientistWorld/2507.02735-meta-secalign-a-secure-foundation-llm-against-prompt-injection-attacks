@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: true
 milestone: none
-notes: "GPU smoke reproduction: run scaled SecAlign++ pipeline end-to-end on Qwen2.5-1.5B-Instruct with Cleaned-Alpaca, then write scoring/scores.json for baseline and defended adapter."
+notes: "Reduced GPU smoke reproduction after audit fix: 8 eval examples, 16 SecAlign++ preference examples, baseline + DPO LoRA method + evaluation to produce scoring/scores.json."

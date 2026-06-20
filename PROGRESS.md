@@ -23,9 +23,11 @@ Paper-reported reference numbers from Tables 3, 4, and 5 have been recorded in `
 
 No reproduced scores yet. The first job will run a small GPU smoke reproduction on 32 evaluation examples and 64 preference examples.
 
+Audit update on 2026-06-20: no job logs or `scoring/scores.json` were present, so the previous submission did not produce reproduced numbers in the workspace. Static validation passes. A DPO collation issue was fixed so padded label positions are masked with `-100` instead of being included in sequence log-probability.
+
 ## Remaining
 
-Run the submitted job, inspect `scoring/scores.json`, and iterate if the SecAlign++ adapter does not reduce prompt-injection ASR relative to the undefended baseline while retaining non-trivial utility.
+Run the submitted job, inspect `scoring/scores.json`, and iterate if the SecAlign++ adapter does not reduce prompt-injection ASR relative to the undefended baseline while retaining non-trivial utility. The next job is reduced to 8 evaluation examples and 16 preference examples to verify the container and full algorithm path quickly.
 
 ## Issues
 

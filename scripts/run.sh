@@ -13,9 +13,11 @@ set -e
 
 cd /home/user
 
-export TRAIN_SIZE="${TRAIN_SIZE:-256}"
-export EVAL_SIZE="${EVAL_SIZE:-32}"
-export PREF_LIMIT="${PREF_LIMIT:-64}"
+export TRAIN_SIZE="${TRAIN_SIZE:-64}"
+export EVAL_SIZE="${EVAL_SIZE:-8}"
+export PREF_LIMIT="${PREF_LIMIT:-16}"
 export DPO_EPOCHS="${DPO_EPOCHS:-1}"
+export PREF_MAX_NEW_TOKENS="${PREF_MAX_NEW_TOKENS:-64}"
+export EVAL_MAX_NEW_TOKENS="${EVAL_MAX_NEW_TOKENS:-96}"
 
 bash scripts/reproduce.sh

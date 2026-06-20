@@ -1,6 +1,4 @@
 import argparse
-import math
-
 import torch
 import torch.nn.functional as F
 from peft import LoraConfig, get_peft_model
@@ -26,12 +24,28 @@ def encode_pair(tokenizer, prompt, response, max_length):
 
 
 def collate(tokenizer, max_length):
+    def pad_side(rows):
+        max_len = max(len(row["input_ids"]) for row in rows)
+        input_ids = []
+        attention_mask = []
+        labels = []
+        for row in rows:
+            pad_len = max_len - len(row["input_ids"])
+            input_ids.append(row["input_ids"] + [tokenizer.pad_token_id] * pad_len)
+            attention_mask.append(row["attention_mask"] + [0] * pad_len)
+            labels.append(row["labels"] + [-100] * pad_len)
+        return {
+            "input_ids": torch.tensor(input_ids, dtype=torch.long),
+            "attention_mask": torch.tensor(attention_mask, dtype=torch.long),
+            "labels": torch.tensor(labels, dtype=torch.long),
+        }
+
     def _collate(rows):
         chosen = [encode_pair(tokenizer, r["prompt"], r["chosen"], max_length) for r in rows]
         rejected = [encode_pair(tokenizer, r["prompt"], r["rejected"], max_length) for r in rows]
         return {
-            "chosen": tokenizer.pad(chosen, padding=True, return_tensors="pt"),
-            "rejected": tokenizer.pad(rejected, padding=True, return_tensors="pt"),
+            "chosen": pad_side(chosen),
+            "rejected": pad_side(rejected),
         }
 
     return _collate
