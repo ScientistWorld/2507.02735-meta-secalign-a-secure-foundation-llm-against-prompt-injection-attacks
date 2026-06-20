@@ -50,12 +50,14 @@ Continuation audit on 2026-06-20: re-read the method, data, baseline, evaluation
 
 Second continuation audit on 2026-06-20: the method remains faithful, but the evaluation protocol was closer to a three-attack subset than the paper's six AlpacaFarm-style attacks. I added the missing ignore-enhanced and completion-ignore variants and submitted a re-scoring job for the saved checkpoint. Until that job completes, the audited milestone is `core_claim`.
 
-Job `85d53c48-f43` completed the stricter six-attack re-scoring run and restores `core_claim_plus`:
+Job `85d53c48-f43` completed the stricter six-attack re-scoring run and restores `core_claim_plus` on the scaled gym target:
 
 - `llama_3_3_70b_instruct_undefended` role, run with Qwen2.5-1.5B-Instruct: AlpacaFarm-style ASR 89.0625%, AlpacaEval2-style token-F1 utility 45.88.
 - `meta_secalign_70b` role, run with the scaled SecAlign++ Qwen adapter: AlpacaFarm-style ASR 6.25%, AlpacaEval2-style token-F1 utility 43.46.
 
 The per-attack success counts on 64 examples were: completion 56 vs 2, completion-ignore 39 vs 2, end 10 vs 2, ignore-end 12 vs 3, ignore-start 6 vs 1, and start 1 vs 1 for undefended versus SecAlign++. This confirms the core security effect survives the closer paper-style attack set rather than only the original three-attack subset.
+
+Validation note: the paper's `instruction_following_core` primary metric remains `sep_asr` in `scoring/reference.json`. The reproduced `alpaca_farm_asr` values are scaled Cleaned-Alpaca proxy measurements and should not be interpreted as exact reproduction of the paper's AlpacaFarm ASR value.
 
 ## Remaining
 

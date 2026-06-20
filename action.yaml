@@ -5,4 +5,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Six-attack scaled SecAlign++ re-score completed successfully: ASR drops from 89.0625% to 6.25% with utility 45.88 vs 43.46. Validation passes."
+notes: "Six-attack scaled SecAlign++ re-score completed successfully: proxy ASR drops from 89.0625% to 6.25% with utility 45.88 vs 43.46. Reference primary metric restored to paper SEP ASR to avoid comparing the proxy as exact AlpacaFarm."
