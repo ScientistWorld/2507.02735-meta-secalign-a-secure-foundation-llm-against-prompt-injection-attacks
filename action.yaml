@@ -2,8 +2,8 @@
 # Once you set action to 'done', STOP immediately.
 # Do NOT sleep, poll, or wait. The system reads this file
 # only after your turn ends.
-action: pending
+action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: ""
+notes: "Improvements: added attacked-task utility and worst-variant ASR to train/test split, strict attack-output validation, metric descriptions, and corrected lower-is-better coefficient signs. Notes: split harness still computes only scaled instruction_following_core."
