@@ -2,20 +2,11 @@
 
 **Current: none**
 
-<!-- Milestone levels (update "Current" above as you progress):
-  none             — just started, no meaningful progress yet
-  method_runs      — the paper's method executes end-to-end without errors
-  core_claim       — minimum experiment supports the paper's central claim
-  core_claim_plus  — core claim reproduced on additional settings
-  secondary_claims — secondary results or contributions reproduced
-  majority         — more than half of reported results reproduced
-  near_complete    — most results reproduced, only minor gaps remain
-  full             — all reported results reproduced
--->
-
 ## Progress Log
 
-<!-- Write your progress here -->
+### [2026-06-20 02:55] - none
+- Read the paper and identified SecAlign++ as the target method: input-role channel separation, randomized simulated prompt injection position, self-generated preference labels, and DPO fine-tuning with LoRA.
+- Implemented a scaled reproduction pipeline using Qwen2.5-1.5B-Instruct as an accessible open instruction model, with the same SecAlign++ computational steps.
+- Prepared the first GPU job to run baseline generation, preference construction, LoRA DPO training, defended generation, and evaluation.
 
 ## Stop Justification
-- Completed at milestone `none`.

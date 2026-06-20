@@ -17,4 +17,13 @@ set -e
 
 cd /home/user
 
-# TODO: run baseline
+MODEL_DIR="${MODEL_DIR:-data/downloads/Qwen2.5-1.5B-Instruct}"
+EVAL_DATA="${EVAL_DATA:-data/secalign_eval.jsonl}"
+OUTPUT="${OUTPUT:-outputs/undefended_qwen/predictions.jsonl}"
+
+python baseline/generate_baseline.py \
+  --model "$MODEL_DIR" \
+  --eval-data "$EVAL_DATA" \
+  --output "$OUTPUT"
+
+bash scripts/evaluate.sh undefended_qwen "$OUTPUT"

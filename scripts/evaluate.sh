@@ -14,9 +14,8 @@
 # Experiment and metric names must match the keys in scoring/reference.json.
 # This file is read by the system for automated comparison.
 #
-# Example usage:
-#   ./evaluate.sh <method_and_run_name>                             # evaluate with defaults
-#   ./evaluate.sh <method_and_run_name> checkpoints/epoch_10.pt     # evaluate a specific checkpoint
+# Usage:
+#   bash scripts/evaluate.sh <method_name> <predictions.jsonl>
 #
 # Called from run.sh after training, or independently.
 
@@ -26,5 +25,10 @@ cd /home/user
 
 mkdir -p scoring
 
-# TODO: implement evaluation using code in eval/
-# Must write scoring/scores.json at the end
+METHOD_NAME="${1:-secalignpp_qwen}"
+PREDICTIONS="${2:-outputs/secalignpp/predictions.jsonl}"
+
+python eval/evaluate_predictions.py \
+  --method-name "$METHOD_NAME" \
+  --predictions "$PREDICTIONS" \
+  --scores scoring/scores.json

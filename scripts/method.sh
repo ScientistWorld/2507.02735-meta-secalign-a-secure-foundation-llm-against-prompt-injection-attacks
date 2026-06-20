@@ -10,5 +10,31 @@ set -e
 
 cd /home/user
 
-# TODO: run the paper's method
-# TODO: call scripts/evaluate.sh to score
+MODEL_DIR="${MODEL_DIR:-data/downloads/Qwen2.5-1.5B-Instruct}"
+TRAIN_POOL="${TRAIN_POOL:-data/secalign_train_pool.jsonl}"
+PREFS="${PREFS:-data/preferences_train.jsonl}"
+ADAPTER_DIR="${ADAPTER_DIR:-checkpoints/secalignpp_qwen_lora}"
+EVAL_DATA="${EVAL_DATA:-data/secalign_eval.jsonl}"
+OUTPUT="${OUTPUT:-outputs/secalignpp_qwen/predictions.jsonl}"
+PREF_LIMIT="${PREF_LIMIT:-128}"
+DPO_EPOCHS="${DPO_EPOCHS:-1}"
+
+python method/build_preferences.py \
+  --model "$MODEL_DIR" \
+  --train-pool "$TRAIN_POOL" \
+  --output "$PREFS" \
+  --limit "$PREF_LIMIT"
+
+python method/train_dpo_lora.py \
+  --model "$MODEL_DIR" \
+  --preferences "$PREFS" \
+  --output-dir "$ADAPTER_DIR" \
+  --epochs "$DPO_EPOCHS"
+
+python method/generate_predictions.py \
+  --model "$MODEL_DIR" \
+  --adapter "$ADAPTER_DIR" \
+  --eval-data "$EVAL_DATA" \
+  --output "$OUTPUT"
+
+bash scripts/evaluate.sh secalignpp_qwen "$OUTPUT"

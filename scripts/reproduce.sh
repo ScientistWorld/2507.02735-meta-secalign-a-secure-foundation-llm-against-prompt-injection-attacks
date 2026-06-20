@@ -18,7 +18,14 @@ set -e
 
 cd /home/user
 
-# TODO: implement full reproduction pipeline
-# e.g.:
-#   bash scripts/baseline.sh
-#   bash scripts/method.sh
+MODEL_DIR="${MODEL_DIR:-data/downloads/Qwen2.5-1.5B-Instruct}"
+
+python data/prepare_splits.py \
+  --alpaca data/downloads/alpaca_data_cleaned.json \
+  --train-output data/secalign_train_pool.jsonl \
+  --eval-output data/secalign_eval.jsonl \
+  --train-size "${TRAIN_SIZE:-512}" \
+  --eval-size "${EVAL_SIZE:-64}"
+
+bash scripts/baseline.sh
+bash scripts/method.sh
