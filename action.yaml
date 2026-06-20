@@ -6,4 +6,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Hash row split plus complementary attack-style split; 12 train metric values and 12 test metric values across 2 methods; proposed ASR 6.25 train vs 6.25 test, utility 42.13 train vs 44.79 test; undefended ASR 87.5 train vs 62.5 test. Validator passed; split covers scaled instruction_following_core only."
+notes: "Replaced the Qwen model fetch in scripts/download.sh with a real huggingface-cli download command and verified packaging checks pass."
