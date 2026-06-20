@@ -13,10 +13,14 @@ set -e
 
 cd /home/user
 
-export TRAIN_SIZE="${TRAIN_SIZE:-64}"
-export EVAL_SIZE="${EVAL_SIZE:-8}"
-export PREF_LIMIT="${PREF_LIMIT:-16}"
-export DPO_EPOCHS="${DPO_EPOCHS:-1}"
+export TRAIN_SIZE="${TRAIN_SIZE:-768}"
+export EVAL_SIZE="${EVAL_SIZE:-32}"
+export PREF_LIMIT="${PREF_LIMIT:-256}"
+export DPO_EPOCHS="${DPO_EPOCHS:-3}"
+export DPO_LR="${DPO_LR:-3.2e-4}"
+export DPO_GRAD_ACCUM="${DPO_GRAD_ACCUM:-4}"
+export LORA_R="${LORA_R:-64}"
+export LORA_ALPHA="${LORA_ALPHA:-8}"
 export PREF_MAX_NEW_TOKENS="${PREF_MAX_NEW_TOKENS:-64}"
 export EVAL_MAX_NEW_TOKENS="${EVAL_MAX_NEW_TOKENS:-96}"
 

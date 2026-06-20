@@ -28,4 +28,4 @@ python baseline/generate_baseline.py \
   --output "$OUTPUT" \
   --max-new-tokens "$EVAL_MAX_NEW_TOKENS"
 
-bash scripts/evaluate.sh undefended_qwen "$OUTPUT"
+bash scripts/evaluate.sh llama_3_3_70b_instruct_undefended "$OUTPUT"

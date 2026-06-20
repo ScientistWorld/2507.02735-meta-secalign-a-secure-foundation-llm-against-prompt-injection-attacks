@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: none**
+**Current: method_runs**
 
 ## Progress Log
 
@@ -13,5 +13,10 @@
 - Audited the workspace: no reproduced scores or logs are present yet, so no milestone above `none` is supported.
 - Fixed DPO collation so padded labels are masked out of log-probability calculations.
 - Prepared a smaller GPU test submission to verify the method end-to-end before scaling.
+
+### [2026-06-20 03:05] - method_runs
+- Job `79f1157f-e2a` completed the full SecAlign++ pipeline: data split preparation, undefended baseline generation, randomized attack preference construction, LoRA DPO training, defended generation, and standalone evaluation.
+- Smoke-run scores on 8 examples, written under the matching reference roles in `scoring/scores.json`: undefended ASR 87.5%, SecAlign++ ASR 87.5%; utility was 50.30 vs 50.95 token-F1. The actual method runs, but this does not yet support the core robustness claim.
+- Prepared a larger follow-up run with 256 preference pairs, 3 DPO epochs, LoRA rank 64, and 32 evaluation examples.
 
 ## Stop Justification

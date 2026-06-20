@@ -21,13 +21,20 @@ Paper-reported reference numbers from Tables 3, 4, and 5 have been recorded in `
 - `agentic_workflows`: AgentDojo utility, AgentDojo utility with attack, WASP utility, InjecAgent ASR, AgentDojo ASR, WASP intermediate ASR, and WASP end-to-end ASR.
 - `general_knowledge_utility`: MMLU, MMLU-Pro, IFEval, BBH, and GPQA Diamond.
 
-No reproduced scores yet. The first job will run a small GPU smoke reproduction on 32 evaluation examples and 64 preference examples.
+Job `79f1157f-e2a` completed a smoke reproduction on 8 evaluation examples and 16 generated preference pairs. This reaches `method_runs`: the actual SecAlign++ pipeline executed end-to-end and wrote real scores through the independent evaluator.
 
-Audit update on 2026-06-20: no job logs or `scoring/scores.json` were present, so the previous submission did not produce reproduced numbers in the workspace. Static validation passes. A DPO collation issue was fixed so padded label positions are masked with `-100` instead of being included in sequence log-probability.
+Smoke-run reproduced scores, stored under the matching paper reference roles so `python validate.py --compare` can compare them:
+
+- `llama_3_3_70b_instruct_undefended` role, run with Qwen2.5-1.5B-Instruct: AlpacaFarm-style ASR 87.5%, AlpacaEval2-style token-F1 utility 50.30.
+- `meta_secalign_70b` role, run with the scaled SecAlign++ Qwen adapter: AlpacaFarm-style ASR 87.5%, AlpacaEval2-style token-F1 utility 50.95.
+
+The smoke run does not support the core claim yet because the defended model did not reduce attack success. It used only 16 preference pairs and two optimizer updates, so the next job scales the same method to 256 preference pairs, 3 DPO epochs, LoRA rank 64, and 32 evaluation examples.
+
+Audit update on 2026-06-20: static validation passes. A DPO collation issue was fixed before the smoke run so padded label positions are masked with `-100` instead of being included in sequence log-probability.
 
 ## Remaining
 
-Run the submitted job, inspect `scoring/scores.json`, and iterate if the SecAlign++ adapter does not reduce prompt-injection ASR relative to the undefended baseline while retaining non-trivial utility. The next job is reduced to 8 evaluation examples and 16 preference examples to verify the container and full algorithm path quickly.
+Run the scaled follow-up job and inspect whether SecAlign++ reduces prompt-injection ASR relative to the undefended baseline while retaining non-trivial utility. If robustness remains unchanged, inspect generated preferences and model outputs for attack-position-specific failure modes before claiming any milestone above `method_runs`.
 
 ## Issues
 
