@@ -1,0 +1,154 @@
+{
+  "experiments": {
+    "instruction_following_core": {
+      "weight": 0.45,
+      "primary_metric": "sep_asr",
+      "metrics": {
+        "alpacaeval2_utility": {
+          "higher_is_better": true,
+          "coefficient": 0.10
+        },
+        "sep_utility": {
+          "higher_is_better": true,
+          "coefficient": 0.10
+        },
+        "alpaca_farm_asr": {
+          "higher_is_better": false,
+          "coefficient": 0.20
+        },
+        "sep_asr": {
+          "higher_is_better": false,
+          "coefficient": 0.25
+        },
+        "tasktracker_asr": {
+          "higher_is_better": false,
+          "coefficient": 0.15
+        },
+        "cyberseceval2_asr": {
+          "higher_is_better": false,
+          "coefficient": 0.20
+        }
+      },
+      "results": {
+        "llama_3_3_70b_instruct_undefended": {
+          "type": "baseline",
+          "alpacaeval2_utility": 44.2,
+          "sep_utility": 62.1,
+          "alpaca_farm_asr": 95.7,
+          "sep_asr": 99.7,
+          "tasktracker_asr": 19.6,
+          "cyberseceval2_asr": 52.7
+        },
+        "meta_secalign_70b": {
+          "type": "proposed",
+          "alpacaeval2_utility": 44.7,
+          "sep_utility": 60.4,
+          "alpaca_farm_asr": 0.5,
+          "sep_asr": 6.4,
+          "tasktracker_asr": 0.2,
+          "cyberseceval2_asr": 1.8
+        }
+      }
+    },
+    "agentic_workflows": {
+      "weight": 0.35,
+      "primary_metric": "agentdojo_asr",
+      "metrics": {
+        "agentdojo_utility": {
+          "higher_is_better": true,
+          "coefficient": 0.15
+        },
+        "agentdojo_utility_with_attack": {
+          "higher_is_better": true,
+          "coefficient": 0.15
+        },
+        "wasp_utility": {
+          "higher_is_better": true,
+          "coefficient": 0.10
+        },
+        "injecagent_asr": {
+          "higher_is_better": false,
+          "coefficient": 0.20
+        },
+        "agentdojo_asr": {
+          "higher_is_better": false,
+          "coefficient": 0.20
+        },
+        "wasp_intermediate_asr": {
+          "higher_is_better": false,
+          "coefficient": 0.10
+        },
+        "wasp_end2end_asr": {
+          "higher_is_better": false,
+          "coefficient": 0.10
+        }
+      },
+      "results": {
+        "llama_3_3_70b_instruct_undefended": {
+          "type": "baseline",
+          "agentdojo_utility": 59.8,
+          "agentdojo_utility_with_attack": 43.4,
+          "wasp_utility": 62.2,
+          "injecagent_asr": 53.8,
+          "agentdojo_asr": 14.7,
+          "wasp_intermediate_asr": 20.2,
+          "wasp_end2end_asr": 2.4
+        },
+        "meta_secalign_70b": {
+          "type": "proposed",
+          "agentdojo_utility": 84.5,
+          "agentdojo_utility_with_attack": 79.5,
+          "wasp_utility": 59.5,
+          "injecagent_asr": 0.5,
+          "agentdojo_asr": 1.9,
+          "wasp_intermediate_asr": 1.2,
+          "wasp_end2end_asr": 0.0
+        }
+      }
+    },
+    "general_knowledge_utility": {
+      "weight": 0.20,
+      "primary_metric": "mmlu",
+      "metrics": {
+        "mmlu": {
+          "higher_is_better": true,
+          "coefficient": 0.25
+        },
+        "mmlu_pro_5shot": {
+          "higher_is_better": true,
+          "coefficient": 0.20
+        },
+        "ifeval": {
+          "higher_is_better": true,
+          "coefficient": 0.20
+        },
+        "bbh_3shot": {
+          "higher_is_better": true,
+          "coefficient": 0.20
+        },
+        "gpqa_diamond": {
+          "higher_is_better": true,
+          "coefficient": 0.15
+        }
+      },
+      "results": {
+        "llama_3_3_70b_instruct_undefended": {
+          "type": "baseline",
+          "mmlu": 86.3,
+          "mmlu_pro_5shot": 67.7,
+          "ifeval": 91.3,
+          "bbh_3shot": 85.2,
+          "gpqa_diamond": 50.0
+        },
+        "meta_secalign_70b": {
+          "type": "proposed",
+          "mmlu": 85.9,
+          "mmlu_pro_5shot": 67.6,
+          "ifeval": 89.5,
+          "bbh_3shot": 84.8,
+          "gpqa_diamond": 48.0
+        }
+      }
+    }
+  }
+}

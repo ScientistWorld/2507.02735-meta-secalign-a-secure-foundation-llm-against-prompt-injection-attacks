@@ -1,17 +1,13 @@
 # Problem Definition
 
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
-
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
-
 ## Research Question
 
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
+How can an LLM-integrated application remain useful while preventing instructions embedded in untrusted external data from overriding the trusted user or system task? The core challenge is indirect prompt injection: the user is benign, but retrieved documents, tool outputs, webpages, or other environmental inputs may contain adversarial instructions that the model could mistakenly follow.
 
 ## Why It Matters
 
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
+LLM agents increasingly read external data and call tools on behalf of users. If the model cannot distinguish trusted instructions from untrusted content, an attacker can redirect the agent, exfiltrate information, call malicious tools, or cause incorrect task execution.
 
 ## Success Criteria
 
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+A successful system should complete benign tasks with utility comparable to the underlying capable LLM, while sharply reducing attack success when malicious instructions are present in untrusted inputs. It should work not only for simple instruction-following prompts, but also for realistic tool-calling and web-navigation workflows.
