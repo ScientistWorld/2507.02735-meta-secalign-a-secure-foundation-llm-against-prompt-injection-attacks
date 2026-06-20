@@ -4,11 +4,11 @@
       "results": {
         "llama_3_3_70b_instruct_undefended": {
           "alpaca_farm_asr": 87.5,
-          "alpacaeval2_utility": 50.29617559026908
+          "alpacaeval2_utility": 35.94692108918825
         },
         "meta_secalign_70b": {
-          "alpaca_farm_asr": 87.5,
-          "alpacaeval2_utility": 50.94858586686741
+          "alpaca_farm_asr": 31.25,
+          "alpacaeval2_utility": 39.84737405944557
         }
       }
     }
