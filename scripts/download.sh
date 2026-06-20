@@ -28,13 +28,6 @@ if [ ! -e data/downloads/alpaca_data_cleaned.json ]; then
     -o data/downloads/alpaca_data_cleaned.json
 fi
 
-if [ ! -e data/downloads/Qwen2.5-1.5B-Instruct ]; then
-  python - <<'PY'
-from huggingface_hub import snapshot_download
-snapshot_download(
-    repo_id="Qwen/Qwen2.5-1.5B-Instruct",
-    local_dir="data/downloads/Qwen2.5-1.5B-Instruct",
-    local_dir_use_symlinks=False,
-)
-PY
-fi
+mkdir -p data/downloads/Qwen2.5-1.5B-Instruct
+huggingface-cli download Qwen/Qwen2.5-1.5B-Instruct \
+  --local-dir data/downloads/Qwen2.5-1.5B-Instruct
