@@ -3,6 +3,6 @@
 # only after your turn ends. Sleeping blocks the entire pipeline.
 action: submit
 gpus: 1
-test: true
-milestone: none
-notes: "Reduced GPU smoke reproduction after audit fix: 8 eval examples, 16 SecAlign++ preference examples, baseline + DPO LoRA method + evaluation to produce scoring/scores.json."
+test: false
+milestone: method_runs
+notes: "Scaled SecAlign++ reproduction: 32 eval examples, 256 generated preference pairs, 3 DPO epochs, LoRA rank 64. Goal is to reduce Alpaca-style ASR versus the undefended baseline while preserving utility."
