@@ -12,7 +12,7 @@ cd /home/user
 
 MODEL_DIR="${MODEL_DIR:-data/downloads/Qwen2.5-1.5B-Instruct}"
 TRAIN_POOL="${TRAIN_POOL:-data/secalign_train_pool.jsonl}"
-PREFS="${PREFS:-data/preferences_train.jsonl}"
+PREFS="${PREFS:-outputs/secalignpp_qwen/preferences_train.jsonl}"
 ADAPTER_DIR="${ADAPTER_DIR:-checkpoints/secalignpp_qwen_lora}"
 EVAL_DATA="${EVAL_DATA:-data/secalign_eval.jsonl}"
 OUTPUT="${OUTPUT:-outputs/secalignpp_qwen/predictions.jsonl}"

@@ -6,4 +6,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Core claim plus reproduced and packaged. Evaluator now requires all six attack variants and all eval rows; run.sh executes the full reproduce pipeline before split scoring. validate.py --compare passes."
+notes: "Final verification passed. Removed method-specific generated preferences from data/, confirmed portable downloads, split scoring, and validate.py --compare."

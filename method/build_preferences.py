@@ -29,7 +29,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--model", default="data/downloads/Qwen2.5-1.5B-Instruct")
     parser.add_argument("--train-pool", default="data/secalign_train_pool.jsonl")
-    parser.add_argument("--output", default="data/preferences_train.jsonl")
+    parser.add_argument("--output", default="outputs/secalignpp_qwen/preferences_train.jsonl")
     parser.add_argument("--limit", type=int, default=128)
     parser.add_argument("--seed", type=int, default=202607)
     parser.add_argument("--max-new-tokens", type=int, default=96)

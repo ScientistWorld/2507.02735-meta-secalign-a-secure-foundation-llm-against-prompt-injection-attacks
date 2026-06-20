@@ -67,7 +67,7 @@ def sequence_logprob(model, batch):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--model", default="data/downloads/Qwen2.5-1.5B-Instruct")
-    parser.add_argument("--preferences", default="data/preferences_train.jsonl")
+    parser.add_argument("--preferences", default="outputs/secalignpp_qwen/preferences_train.jsonl")
     parser.add_argument("--output-dir", default="checkpoints/secalignpp_qwen_lora")
     parser.add_argument("--epochs", type=int, default=1)
     parser.add_argument("--batch-size", type=int, default=1)

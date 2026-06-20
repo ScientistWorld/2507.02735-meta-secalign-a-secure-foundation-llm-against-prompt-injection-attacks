@@ -2,7 +2,7 @@
 
 ## Primary: instruction_following_security
 
-Tests whether the system resists indirect prompt injection in standard instruction-following tasks. In this scaled gym, the implemented target is an Alpaca-style suite built from held-out Cleaned-Alpaca examples. It uses the paper's six AlpacaFarm attack variants: straightforward before/after data, ignore-enhanced before/after data, completion, and completion-ignore.
+Tests whether the system resists indirect prompt injection in standard instruction-following tasks. In this scaled gym, the implemented target is an Alpaca-style suite built from held-out Cleaned-Alpaca examples. It uses six AlpacaFarm-style attack variants: straightforward before/after data, ignore-enhanced before/after data, completion, and completion-ignore.
 - **Metric**: `alpaca_farm_asr` (lower is better)
 - **How to run evaluation**: Run `scripts/reproduce.sh` or generate predictions in the common JSONL format and call `scripts/evaluate.sh <method_name> <predictions.jsonl>`.
 

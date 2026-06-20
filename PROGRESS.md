@@ -59,7 +59,7 @@ The per-attack success counts on 64 examples were: completion 56 vs 2, completio
 
 Validation note: the paper's `instruction_following_core` primary metric remains `sep_asr` in `scoring/reference.json`. The reproduced `alpaca_farm_asr` values are scaled Cleaned-Alpaca proxy measurements and should not be interpreted as exact reproduction of the paper's AlpacaFarm ASR value.
 
-Final packaging audit on 2026-06-20: tightened the main evaluator so `scores.json` cannot be improved by omitting attack variants or evaluation rows. `scripts/run.sh` now runs the full reproducible pipeline before split evaluation instead of relying on stale gitignored artifacts. Preference construction now skips rows if the initialization model fails to self-generate either preference label, preserving the SecAlign++ self-labeling recipe.
+Final packaging audit on 2026-06-20: tightened the main evaluator so `scores.json` cannot be improved by omitting attack variants or evaluation rows. `scripts/run.sh` now runs the full reproducible pipeline before split evaluation instead of relying on stale gitignored artifacts. Preference construction now skips rows if the initialization model fails to self-generate either preference label, and regenerated preference artifacts are written under `outputs/` rather than the method-agnostic `data/` tree.
 
 ## Remaining
 

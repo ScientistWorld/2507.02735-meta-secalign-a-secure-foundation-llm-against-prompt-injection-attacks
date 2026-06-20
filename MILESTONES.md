@@ -24,5 +24,9 @@
 - Tightened the main evaluator to require all six canonical attack variants and all expected evaluation rows.
 - Updated `scripts/run.sh` to run the full reproduce pipeline before split evaluation, so a fresh submitted job does not rely on stale gitignored outputs.
 
+### [2026-06-20 05:09] - core_claim_plus
+- Final verification passed after removing a method-generated preference artifact from the tracked `data/` surface.
+- Replayed main, train, and test evaluators and confirmed `python validate.py --compare` passes.
+
 ## Stop Justification
 - Completed at milestone `core_claim_plus`.

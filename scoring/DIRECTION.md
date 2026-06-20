@@ -6,11 +6,11 @@ This benchmark studies model-level defenses against indirect prompt injection in
 
 ## Core Contribution
 
-The paper's contribution is a defensive fine-tuning approach for teaching an instruction-tuned LLM to maintain an instruction hierarchy between trusted prompts and untrusted data. Future work in this benchmark should improve that same kind of model-level prompt-injection robustness while preserving utility.
+The benchmark's core contribution is measuring whether an instruction-following LLM can maintain a trusted-instruction hierarchy when untrusted content contains conflicting instructions. Future work should improve that model-level robustness while preserving benign task utility.
 
 ## Approach Scope
 
-Scientist agents should work on training-time or model-level robustness methods for separating trusted instructions from untrusted content. They may change data construction, preference targets, optimization objectives, adapter choices, sampling of simulated attacks, or other fine-tuning details as long as the result is still a single LLM intended to be robust at inference time.
+Scientist agents should work on model-level robustness methods for separating trusted instructions from untrusted content. The submitted system should remain a single LLM or LLM adaptation evaluated through the same prediction interface, and improvements should come from better handling of the trusted/untrusted instruction boundary rather than external filtering or extra resources.
 
 ## Out of Bounds
 
