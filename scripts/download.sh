@@ -28,6 +28,8 @@ if [ ! -e data/downloads/alpaca_data_cleaned.json ]; then
     -o data/downloads/alpaca_data_cleaned.json
 fi
 
-mkdir -p data/downloads/Qwen2.5-1.5B-Instruct
-huggingface-cli download Qwen/Qwen2.5-1.5B-Instruct \
-  --local-dir data/downloads/Qwen2.5-1.5B-Instruct
+if [ ! -e data/downloads/Qwen2.5-1.5B-Instruct/config.json ]; then
+  mkdir -p data/downloads/Qwen2.5-1.5B-Instruct
+  huggingface-cli download Qwen/Qwen2.5-1.5B-Instruct \
+    --local-dir data/downloads/Qwen2.5-1.5B-Instruct
+fi
