@@ -6,4 +6,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Final verification passed at core_claim_plus; evaluator discovery and primary metric alignment were fixed, and the gym is ready for scaled use."
+notes: "Validation passed after restoring sep_asr as the primary metric and emitting scaled sep_asr/sep_utility in scores.json."

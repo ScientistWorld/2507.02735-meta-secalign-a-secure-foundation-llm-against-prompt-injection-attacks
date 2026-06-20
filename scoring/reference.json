@@ -2,7 +2,7 @@
   "experiments": {
     "instruction_following_core": {
       "weight": 0.45,
-      "primary_metric": "alpaca_farm_asr",
+      "primary_metric": "sep_asr",
       "metrics": {
         "alpacaeval2_utility": {
           "higher_is_better": true,

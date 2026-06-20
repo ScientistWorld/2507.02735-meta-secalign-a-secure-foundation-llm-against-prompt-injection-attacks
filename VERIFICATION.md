@@ -9,13 +9,13 @@ The repository already had usable documentation, method code, baseline code, eva
 ## Issues Found
 
 - Minor: `scripts/evaluate.sh` required explicit arguments in practice because its no-argument defaults pointed to a non-existent artifact path and a paper-method-specific name. This made the standard evaluator less reusable for future agents.
-- Minor: `scoring/reference.json` marked `sep_asr` as the primary metric for `instruction_following_core`, while the reproduced `scores.json` and the gym target use the Alpaca-style ASR metric.
+- Minor: the main evaluator initially omitted the scaled `sep_asr`/`sep_utility` proxy metrics that the split evaluators already report. This made the primary metric unavailable in `scores.json`.
 - Cosmetic: Replaying the evaluator changed one floating-point value in `scores.json` only at the last decimal place.
 
 ## Fixes Applied
 
 - Updated `scripts/evaluate.sh` so `bash scripts/evaluate.sh` discovers and scores every `outputs/*/predictions.jsonl` artifact, while preserving the explicit `bash scripts/evaluate.sh <method_name> <predictions.jsonl>` interface.
-- Updated `scoring/reference.json` so the primary metric for the reproduced instruction-following experiment is `alpaca_farm_asr`, matching `scores.json` and `scoring/TARGETS.md`.
+- Kept `scoring/reference.json` primary metric as `sep_asr`, matching the paper's primary instruction-following security comparison, and updated `eval/evaluate_predictions.py` so `scores.json` includes the same scaled `sep_asr`/`sep_utility` proxies as the train/test evaluators.
 - Replayed the lightweight evaluator and validation checks after the change.
 
 ## Final Judgment
