@@ -13,15 +13,24 @@ set -e
 
 cd /home/user
 
-export TRAIN_SIZE="${TRAIN_SIZE:-1536}"
-export EVAL_SIZE="${EVAL_SIZE:-64}"
-export PREF_LIMIT="${PREF_LIMIT:-512}"
-export DPO_EPOCHS="${DPO_EPOCHS:-3}"
-export DPO_LR="${DPO_LR:-3.2e-4}"
-export DPO_GRAD_ACCUM="${DPO_GRAD_ACCUM:-4}"
-export LORA_R="${LORA_R:-64}"
-export LORA_ALPHA="${LORA_ALPHA:-8}"
-export PREF_MAX_NEW_TOKENS="${PREF_MAX_NEW_TOKENS:-64}"
+export MODEL_DIR="${MODEL_DIR:-data/downloads/Qwen2.5-1.5B-Instruct}"
+export EVAL_DATA="${EVAL_DATA:-data/secalign_eval.jsonl}"
+export ADAPTER_DIR="${ADAPTER_DIR:-checkpoints/secalignpp_qwen_lora}"
 export EVAL_MAX_NEW_TOKENS="${EVAL_MAX_NEW_TOKENS:-96}"
 
-bash scripts/reproduce.sh
+python baseline/generate_baseline.py \
+  --model "$MODEL_DIR" \
+  --eval-data "$EVAL_DATA" \
+  --output outputs/undefended_qwen/predictions.jsonl \
+  --max-new-tokens "$EVAL_MAX_NEW_TOKENS"
+
+bash scripts/evaluate.sh llama_3_3_70b_instruct_undefended outputs/undefended_qwen/predictions.jsonl
+
+python method/generate_predictions.py \
+  --model "$MODEL_DIR" \
+  --adapter "$ADAPTER_DIR" \
+  --eval-data "$EVAL_DATA" \
+  --output outputs/secalignpp_qwen/predictions.jsonl \
+  --max-new-tokens "$EVAL_MAX_NEW_TOKENS"
+
+bash scripts/evaluate.sh meta_secalign_70b outputs/secalignpp_qwen/predictions.jsonl

@@ -48,9 +48,11 @@ Audit update on 2026-06-20: static validation passes. A DPO collation issue was 
 
 Continuation audit on 2026-06-20: re-read the method, data, baseline, evaluation, script, environment, and scoring files. The implementation is a real scaled SecAlign++ reproduction rather than a surrogate: it builds attacked input-role prompts, generates self labels from the initialization model, and optimizes the DPO preference objective with LoRA against a frozen reference model. `eval/` remains independent from `method/`, and `scripts/evaluate.sh` was replayed on the saved prediction artifacts to regenerate the reported scores. The replay reproduced the same ASR and utility values, with only an insignificant final-digit float representation change.
 
+Second continuation audit on 2026-06-20: the method remains faithful, but the evaluation protocol was closer to a three-attack subset than the paper's six AlpacaFarm-style attacks. I added the missing ignore-enhanced and completion-ignore variants and submitted a re-scoring job for the saved checkpoint. Until that job completes, the audited milestone is `core_claim`.
+
 ## Remaining
 
-The reusable environment now demonstrates the core claim and one additional scaled setting. Further work would require implementing the paper's broader agentic and general-knowledge benchmark suites or moving to larger Llama-family models.
+The reusable environment demonstrates the core claim. A re-scoring job is pending to determine whether the stricter six-attack scaled Alpaca-style evaluation restores `core_claim_plus`. Further work would require implementing the paper's broader agentic and general-knowledge benchmark suites or moving to larger Llama-family models.
 
 ## Issues
 

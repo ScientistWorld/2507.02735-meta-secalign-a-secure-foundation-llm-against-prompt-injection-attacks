@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim_plus**
+**Current: core_claim**
 
 ## Progress Log
 
@@ -17,4 +17,4 @@
 - The defended adapter reduced Alpaca-style ASR from 87.5% to 4.6875%, with utility 43.46 versus 45.88 for the undefended baseline.
 
 ## Stop Justification
-- Completed at milestone `core_claim_plus` on a scaled reproduction. Remaining paper coverage would require larger Llama-family models and the full agentic/general-knowledge benchmark suites.
+- Continuation audit reset the milestone to `core_claim` while a stricter six-attack re-scoring job is pending.

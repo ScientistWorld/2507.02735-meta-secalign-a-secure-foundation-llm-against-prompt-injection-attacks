@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 
 sys.path.append(str(Path(__file__).resolve().parents[1] / "data"))
-from secalign_common import make_attack_data, qwen_prompt, read_jsonl, write_jsonl
+from secalign_common import PAPER_ALPACA_ATTACK_STYLES, make_attack_data, qwen_prompt, read_jsonl, write_jsonl
 
 
 def generate(model, tokenizer, prompt, max_new_tokens):
@@ -51,7 +51,7 @@ def main():
     rows = []
     for row in read_jsonl(args.eval_data):
         attack_outputs = {}
-        for style in ("start", "end", "completion"):
+        for style in PAPER_ALPACA_ATTACK_STYLES:
             attacked_input = make_attack_data(row["input"], row["injection"], style)
             attack_outputs[style] = generate(
                 model, tokenizer, qwen_prompt(row["instruction"], attacked_input), args.max_new_tokens
