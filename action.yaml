@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
-gpus: 1
+action: done
+gpus: 0
 test: false
-milestone: core_claim
-notes: "Core claim reached on 32 examples. Stability run: 64 eval examples, 512 generated preference pairs, 3 DPO epochs, LoRA rank 64. Goal is core_claim_plus if ASR reduction persists."
+milestone: core_claim_plus
+notes: "SecAlign++ reproduced on a scaled instruction-following prompt-injection gym. ASR fell from 87.5% to 31.25% on 32 examples, then to 4.6875% on a 64-example stability run with utility retained near baseline. Environment, scripts, scoring, and docs are packaged."
