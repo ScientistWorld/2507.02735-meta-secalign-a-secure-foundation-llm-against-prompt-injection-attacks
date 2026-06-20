@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
 
@@ -16,5 +16,9 @@
 - Expanded the same experiment to 64 held-out examples and 512 preference pairs.
 - The defended adapter reduced Alpaca-style ASR from 87.5% to 4.6875%, with utility 43.46 versus 45.88 for the undefended baseline.
 
+### [2026-06-20 04:31] - core_claim_plus
+- Re-scored the saved checkpoint under the stricter six-attack Alpaca-style protocol from the paper.
+- The defended adapter reduced ASR from 89.0625% to 6.25%, with benign utility 43.46 versus 45.88 for the undefended baseline.
+
 ## Stop Justification
-- Continuation audit reset the milestone to `core_claim` while a stricter six-attack re-scoring job is pending.
+- Completed at milestone `core_claim_plus` on the scaled six-attack instruction-following reproduction. Remaining paper coverage would require the full SEP, TaskTracker, CyberSecEval2, agentic, and general-knowledge benchmark suites or larger Llama-family models.
