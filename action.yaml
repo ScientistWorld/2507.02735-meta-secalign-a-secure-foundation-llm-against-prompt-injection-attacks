@@ -1,9 +1,9 @@
-# This iteration writes files only — do NOT submit compute jobs.
-# Once you set action to 'done', STOP immediately.
+# This iteration submits the split evaluation job.
+# Once you set action to 'submit', STOP immediately.
 # Do NOT sleep, poll, or wait. The system reads this file
 # only after your turn ends.
-action: done
+action: submit
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Improvements: added attacked-task utility and worst-variant ASR to train/test split, strict attack-output validation, metric descriptions, and corrected lower-is-better coefficient signs. Notes: split harness still computes only scaled instruction_following_core."
+notes: "Run evaluate_train.sh and evaluate_test.sh over saved final prediction artifacts; populate scores_train.json and scores_test.json."
