@@ -6,4 +6,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "SecAlign++ scaled reproduction is complete at core_claim_plus; validation and shell syntax checks pass, and scripts/download.sh is idempotent."
+notes: "Final verification passed at core_claim_plus; evaluator discovery and primary metric alignment were fixed, and the gym is ready for scaled use."

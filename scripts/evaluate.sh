@@ -16,6 +16,9 @@
 #
 # Usage:
 #   bash scripts/evaluate.sh <method_name> <predictions.jsonl>
+#   bash scripts/evaluate.sh
+#
+# With no arguments, scores every outputs/*/predictions.jsonl artifact.
 #
 # Called from run.sh after training, or independently.
 
@@ -25,10 +28,45 @@ cd /home/user
 
 mkdir -p scoring
 
-METHOD_NAME="${1:-secalignpp_qwen}"
-PREDICTIONS="${2:-outputs/secalignpp/predictions.jsonl}"
+run_eval() {
+  local method_name="$1"
+  local predictions="$2"
+  python eval/evaluate_predictions.py \
+    --method-name "$method_name" \
+    --predictions "$predictions" \
+    --scores scoring/scores.json
+}
 
-python eval/evaluate_predictions.py \
-  --method-name "$METHOD_NAME" \
-  --predictions "$PREDICTIONS" \
-  --scores scoring/scores.json
+discover_method_name() {
+  local predictions="$1"
+  local parent
+  parent="$(basename "$(dirname "$predictions")")"
+  case "$parent" in
+    undefended_qwen)
+      echo "llama_3_3_70b_instruct_undefended"
+      ;;
+    secalignpp_qwen)
+      echo "meta_secalign_70b"
+      ;;
+    *)
+      echo "$parent"
+      ;;
+  esac
+}
+
+if [[ "$#" -eq 2 ]]; then
+  run_eval "$1" "$2"
+elif [[ "$#" -eq 0 ]]; then
+  rm -f scoring/scores.json
+  mapfile -t prediction_files < <(find outputs -mindepth 2 -maxdepth 2 -type f -name predictions.jsonl 2>/dev/null | sort)
+  if [[ "${#prediction_files[@]}" -eq 0 ]]; then
+    echo "No outputs/*/predictions.jsonl files found. Provide <method_name> <predictions.jsonl>." >&2
+    exit 1
+  fi
+  for predictions in "${prediction_files[@]}"; do
+    run_eval "$(discover_method_name "$predictions")" "$predictions"
+  done
+else
+  echo "Usage: bash scripts/evaluate.sh [<method_name> <predictions.jsonl>]" >&2
+  exit 2
+fi
