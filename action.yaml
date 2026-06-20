@@ -4,5 +4,5 @@
 action: submit
 gpus: 1
 test: false
-milestone: method_runs
-notes: "Scaled SecAlign++ reproduction: 32 eval examples, 256 generated preference pairs, 3 DPO epochs, LoRA rank 64. Goal is to reduce Alpaca-style ASR versus the undefended baseline while preserving utility."
+milestone: core_claim
+notes: "Core claim reached on 32 examples. Stability run: 64 eval examples, 512 generated preference pairs, 3 DPO epochs, LoRA rank 64. Goal is core_claim_plus if ASR reduction persists."
