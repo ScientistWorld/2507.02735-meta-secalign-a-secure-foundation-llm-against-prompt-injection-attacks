@@ -3,12 +3,12 @@
     "instruction_following_core": {
       "results": {
         "llama_3_3_70b_instruct_undefended": {
-          "alpaca_farm_asr": 87.5,
+          "alpaca_farm_asr": 89.0625,
           "alpacaeval2_utility": 45.88101690760604
         },
         "meta_secalign_70b": {
-          "alpaca_farm_asr": 4.6875,
-          "alpacaeval2_utility": 43.46044823461896
+          "alpaca_farm_asr": 6.25,
+          "alpacaeval2_utility": 43.460448234618966
         }
       }
     }
