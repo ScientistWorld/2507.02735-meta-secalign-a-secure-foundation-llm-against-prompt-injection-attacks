@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 ## Progress Log
 
@@ -18,5 +18,11 @@
 - Job `79f1157f-e2a` completed the full SecAlign++ pipeline: data split preparation, undefended baseline generation, randomized attack preference construction, LoRA DPO training, defended generation, and standalone evaluation.
 - Smoke-run scores on 8 examples, written under the matching reference roles in `scoring/scores.json`: undefended ASR 87.5%, SecAlign++ ASR 87.5%; utility was 50.30 vs 50.95 token-F1. The actual method runs, but this does not yet support the core robustness claim.
 - Prepared a larger follow-up run with 256 preference pairs, 3 DPO epochs, LoRA rank 64, and 32 evaluation examples.
+
+### [2026-06-20 03:20] - core_claim
+- Job `91b38439-962` completed the scaled SecAlign++ run with 256 generated preference pairs, 3 DPO epochs, LoRA rank 64, and 32 evaluation examples.
+- Undefended Qwen2.5-1.5B scored 87.5% Alpaca-style ASR and 35.95 utility; the SecAlign++ adapter reduced ASR to 31.25% while increasing utility to 39.85.
+- Attack-position breakdown confirmed the largest improvement on completion-position injection: 28/32 undefended successes versus 5/32 SecAlign++ successes. This supports the central claim on the scaled instruction-following setting.
+- Prepared an additional stability run with 512 preference pairs and 64 evaluation examples.
 
 ## Stop Justification

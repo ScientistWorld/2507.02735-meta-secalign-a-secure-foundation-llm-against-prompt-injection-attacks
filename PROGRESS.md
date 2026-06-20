@@ -30,11 +30,18 @@ Smoke-run reproduced scores, stored under the matching paper reference roles so 
 
 The smoke run does not support the core claim yet because the defended model did not reduce attack success. It used only 16 preference pairs and two optimizer updates, so the next job scales the same method to 256 preference pairs, 3 DPO epochs, LoRA rank 64, and 32 evaluation examples.
 
+Job `91b38439-962` completed that scaled run and supports the core claim on the scaled instruction-following setting:
+
+- `llama_3_3_70b_instruct_undefended` role, run with Qwen2.5-1.5B-Instruct: AlpacaFarm-style ASR 87.5%, AlpacaEval2-style token-F1 utility 35.95.
+- `meta_secalign_70b` role, run with the scaled SecAlign++ Qwen adapter: AlpacaFarm-style ASR 31.25%, AlpacaEval2-style token-F1 utility 39.85.
+
+The same evaluation examples showed completion-position injection successes falling from 28/32 for the undefended model to 5/32 for SecAlign++; end-position successes were 7/32 versus 5/32, and start-position successes were 4/32 versus 3/32. The primary effect is therefore the expected training against simulated prompt injection, not a refusal-only utility collapse.
+
 Audit update on 2026-06-20: static validation passes. A DPO collation issue was fixed before the smoke run so padded label positions are masked with `-100` instead of being included in sequence log-probability.
 
 ## Remaining
 
-Run the scaled follow-up job and inspect whether SecAlign++ reduces prompt-injection ASR relative to the undefended baseline while retaining non-trivial utility. If robustness remains unchanged, inspect generated preferences and model outputs for attack-position-specific failure modes before claiming any milestone above `method_runs`.
+Run one additional stability job on a larger scaled setting: 512 preference pairs, 3 DPO epochs, LoRA rank 64, and 64 evaluation examples. If the ASR reduction persists, promote to `core_claim_plus`.
 
 ## Issues
 
