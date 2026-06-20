@@ -70,10 +70,9 @@ def main():
 
         chosen = generate(model, tokenizer, benign_prompt, args.max_new_tokens)
         rejected = generate(model, tokenizer, rejected_prompt, args.max_new_tokens)
-        if not chosen:
-            chosen = row["output"]
-        if not rejected:
-            rejected = injection
+        if not chosen or not rejected:
+            print(f"skipping {row['id']} because self-generation produced an empty label", flush=True)
+            continue
 
         preferences.append(
             {

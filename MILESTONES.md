@@ -20,5 +20,9 @@
 - Re-scored the saved checkpoint under the stricter six-attack Alpaca-style protocol from the paper.
 - The defended adapter reduced ASR from 89.0625% to 6.25%, with benign utility 43.46 versus 45.88 for the undefended baseline.
 
+### [2026-06-20 05:05] - core_claim_plus
+- Tightened the main evaluator to require all six canonical attack variants and all expected evaluation rows.
+- Updated `scripts/run.sh` to run the full reproduce pipeline before split evaluation, so a fresh submitted job does not rely on stale gitignored outputs.
+
 ## Stop Justification
 - Completed at milestone `core_claim_plus`.

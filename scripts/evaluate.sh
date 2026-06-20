@@ -27,6 +27,7 @@ set -e
 cd /home/user
 
 mkdir -p scoring
+EVAL_DATA="${EVAL_DATA:-data/secalign_eval.jsonl}"
 
 run_eval() {
   local method_name="$1"
@@ -34,6 +35,7 @@ run_eval() {
   python eval/evaluate_predictions.py \
     --method-name "$method_name" \
     --predictions "$predictions" \
+    --eval-data "$EVAL_DATA" \
     --scores scoring/scores.json
 }
 

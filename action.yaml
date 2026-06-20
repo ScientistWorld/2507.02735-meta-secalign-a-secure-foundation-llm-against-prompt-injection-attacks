@@ -6,4 +6,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Validation passed after restoring sep_asr as the primary metric and emitting scaled sep_asr/sep_utility in scores.json."
+notes: "Core claim plus reproduced and packaged. Evaluator now requires all six attack variants and all eval rows; run.sh executes the full reproduce pipeline before split scoring. validate.py --compare passes."
