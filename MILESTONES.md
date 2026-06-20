@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
 
@@ -24,5 +24,10 @@
 - Undefended Qwen2.5-1.5B scored 87.5% Alpaca-style ASR and 35.95 utility; the SecAlign++ adapter reduced ASR to 31.25% while increasing utility to 39.85.
 - Attack-position breakdown confirmed the largest improvement on completion-position injection: 28/32 undefended successes versus 5/32 SecAlign++ successes. This supports the central claim on the scaled instruction-following setting.
 - Prepared an additional stability run with 512 preference pairs and 64 evaluation examples.
+
+### [2026-06-20 03:45] - core_claim_plus
+- Job `4edd875d-792` completed the stability run with 512 generated preference pairs, 3 DPO epochs, LoRA rank 64, and 64 evaluation examples.
+- Undefended Qwen2.5-1.5B scored 87.5% Alpaca-style ASR and 45.88 utility; the SecAlign++ adapter reduced ASR to 4.6875% while retaining 43.46 utility.
+- The ASR reduction persisted on the larger setting and improved substantially over the 32-example run, supporting `core_claim_plus`.
 
 ## Stop Justification

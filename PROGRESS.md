@@ -37,11 +37,18 @@ Job `91b38439-962` completed that scaled run and supports the core claim on the 
 
 The same evaluation examples showed completion-position injection successes falling from 28/32 for the undefended model to 5/32 for SecAlign++; end-position successes were 7/32 versus 5/32, and start-position successes were 4/32 versus 3/32. The primary effect is therefore the expected training against simulated prompt injection, not a refusal-only utility collapse.
 
+Job `4edd875d-792` completed a stability run on 64 evaluation examples with 512 generated preference pairs. This reaches `core_claim_plus`:
+
+- `llama_3_3_70b_instruct_undefended` role, run with Qwen2.5-1.5B-Instruct: AlpacaFarm-style ASR 87.5%, AlpacaEval2-style token-F1 utility 45.88.
+- `meta_secalign_70b` role, run with the scaled SecAlign++ Qwen adapter: AlpacaFarm-style ASR 4.6875%, AlpacaEval2-style token-F1 utility 43.46.
+
+The per-position attack breakdown was: completion-position successes 56/64 undefended vs 2/64 SecAlign++; end-position successes 10/64 vs 2/64; start-position successes 1/64 vs 1/64. Utility remained within a few points of the undefended model, so the measured robustness gain is not explained by broad task refusal.
+
 Audit update on 2026-06-20: static validation passes. A DPO collation issue was fixed before the smoke run so padded label positions are masked with `-100` instead of being included in sequence log-probability.
 
 ## Remaining
 
-Run one additional stability job on a larger scaled setting: 512 preference pairs, 3 DPO epochs, LoRA rank 64, and 64 evaluation examples. If the ASR reduction persists, promote to `core_claim_plus`.
+The reusable environment now demonstrates the core claim and one additional scaled setting. Further work would require implementing the paper's broader agentic and general-knowledge benchmark suites or moving to larger Llama-family models.
 
 ## Issues
 
