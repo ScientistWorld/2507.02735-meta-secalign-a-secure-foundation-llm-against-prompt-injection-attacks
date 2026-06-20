@@ -1,9 +1,9 @@
-# This iteration submits the split evaluation job.
-# Once you set action to 'submit', STOP immediately.
+# Split evaluation complete.
+# Once you set action to 'done', STOP immediately.
 # Do NOT sleep, poll, or wait. The system reads this file
 # only after your turn ends.
-action: submit
+action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Run evaluate_train.sh and evaluate_test.sh over saved final prediction artifacts; populate scores_train.json and scores_test.json."
+notes: "Hash row split plus complementary attack-style split; 12 train metric values and 12 test metric values across 2 methods; proposed ASR 6.25 train vs 6.25 test, utility 42.13 train vs 44.79 test; undefended ASR 87.5 train vs 62.5 test. Validator passed; split covers scaled instruction_following_core only."
