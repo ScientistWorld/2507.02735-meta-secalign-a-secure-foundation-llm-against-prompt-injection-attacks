@@ -46,6 +46,8 @@ The per-position attack breakdown was: completion-position successes 56/64 undef
 
 Audit update on 2026-06-20: static validation passes. A DPO collation issue was fixed before the smoke run so padded label positions are masked with `-100` instead of being included in sequence log-probability.
 
+Continuation audit on 2026-06-20: re-read the method, data, baseline, evaluation, script, environment, and scoring files. The implementation is a real scaled SecAlign++ reproduction rather than a surrogate: it builds attacked input-role prompts, generates self labels from the initialization model, and optimizes the DPO preference objective with LoRA against a frozen reference model. `eval/` remains independent from `method/`, and `scripts/evaluate.sh` was replayed on the saved prediction artifacts to regenerate the reported scores. The replay reproduced the same ASR and utility values, with only an insignificant final-digit float representation change.
+
 ## Remaining
 
 The reusable environment now demonstrates the core claim and one additional scaled setting. Further work would require implementing the paper's broader agentic and general-knowledge benchmark suites or moving to larger Llama-family models.
