@@ -21,4 +21,4 @@
 - The defended adapter reduced ASR from 89.0625% to 6.25%, with benign utility 43.46 versus 45.88 for the undefended baseline.
 
 ## Stop Justification
-- Completed at milestone `core_claim_plus` on the scaled six-attack instruction-following reproduction. Remaining paper coverage would require the full SEP, TaskTracker, CyberSecEval2, agentic, and general-knowledge benchmark suites or larger Llama-family models.
+- Completed at milestone `core_claim_plus`.

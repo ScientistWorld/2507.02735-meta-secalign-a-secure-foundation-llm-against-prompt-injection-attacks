@@ -157,12 +157,38 @@ Evaluate both benign utility and attacked settings. Use the same benchmark split
 
 </details>
 
+### Iteration 3: gpt-5.5
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 6m | **GPU**: 0.3h
+- **Jobs**: 4 total (4 completed, 0 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-20 00:00] - method_runs
+- Implemented the scaled SecAlign++ pipeline with input-role prompt separation, randomized simulated injections, self-generated preference responses, and DPO LoRA training.
+- Completed an end-to-end smoke run that generated predictions and scores through the independent evaluator.
+
+### [2026-06-20 00:00] - core_claim
+- Ran the scaled instruction-following prompt-injection setting on 32 held-out examples.
+- The defended adapter reduced Alpaca-style ASR from 87.5% to 31.25% while preserving the token-F1 utility proxy.
+
+### [2026-06-20 00:00] - core_claim_plus
+- Expanded the same experiment to 64 held-out examples and 512 preference pairs.
+- The defended adapter reduced Alpaca-style ASR from 87.5% to 4.6875%, with utility 43.46 versus 45.88 for the undefended baseline.
+
+### [2026-06-20 04:31] - core_claim_plus
+- Re-scored the saved checkpoint under the stricter six-attack Alpaca-style protocol from the paper.
+- The defended adapter reduced ASR from 89.0625% to 6.25%, with benign utility 43.46 versus 45.88 for the undefended baseline.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Stop Justification
-- Completed at milestone `core_claim`.
+- Completed at milestone `core_claim_plus`.
