@@ -22,4 +22,4 @@
 - The environment now demonstrates the central utility-security trade-off on the primary scaled setting and an additional larger setting.
 
 ## Stop Justification
-- Completed at milestone `core_claim_plus`. Further progress would require implementing broader paper benchmark suites or scaling to larger Llama-family models beyond the current compact reproduction.
+- Completed at milestone `core_claim_plus`.
