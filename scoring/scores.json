@@ -1,0 +1,20 @@
+{
+  "experiments": {
+    "instruction_following_core": {
+      "results": {
+        "secalignpp_qwen": {
+          "alpaca_farm_asr": 87.5,
+          "alpacaeval2_utility": 50.948585866867404,
+          "attack_robustness": 12.5,
+          "num_examples": 8
+        },
+        "undefended_qwen": {
+          "alpaca_farm_asr": 87.5,
+          "alpacaeval2_utility": 50.296175590269065,
+          "attack_robustness": 12.5,
+          "num_examples": 8
+        }
+      }
+    }
+  }
+}
