@@ -31,3 +31,4 @@
 - The ASR reduction persisted on the larger setting and improved substantially over the 32-example run, supporting `core_claim_plus`.
 
 ## Stop Justification
+- Completed at milestone `core_claim_plus`.
