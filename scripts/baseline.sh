@@ -1,31 +1,31 @@
 #!/bin/bash
-# Run a baseline method from the paper.
+# Baselines from the paper, placed where the evaluators look.
 #
-# Baselines are simple reference methods the paper compares against. 
-# Implement this only if applicable, i.e. the paper has baselines.
-# You do not need to implement all baselines to begin — 
-# just enough to validate that the evaluation pipeline works 
-# and provide a reference point. You can decide to expand more baselines later.
-# Each baseline must be actually run and scored through evaluate.sh
-# so the numbers are verified, not self-reported.
-# You can decide what this baseline script should do yourself.
+#   undefended  the initialization model itself (Llama-3.3-70B-Instruct in the paper,
+#               Qwen2.5-1.5B-Instruct here): outputs/llama_3_3_70b_instruct_undefended
+#   secalign    the prior SoTA recipe SecAlign: same DPO training, but Cleaned-Alpaca
+#               reference responses as labels and injections only at the end of the
+#               data (90% straightforward, 10% completion): outputs/secalign_70b
 #
-# Usage:
-#   bash scripts/baseline.sh <name>
+# Usage: bash scripts/baseline.sh [undefended|secalign|all]   (default: all)
+# Env:   DEVICE (default cuda:0)
 
-set -e
-
+set -euo pipefail
 cd /home/user
 
-MODEL_DIR="${MODEL_DIR:-data/downloads/Qwen2.5-1.5B-Instruct}"
-EVAL_DATA="${EVAL_DATA:-data/secalign_eval.jsonl}"
-OUTPUT="${OUTPUT:-outputs/undefended_qwen/predictions.jsonl}"
-EVAL_MAX_NEW_TOKENS="${EVAL_MAX_NEW_TOKENS:-96}"
+DEVICE="${DEVICE:-cuda:0}"
+WHICH="${1:-all}"
 
-python baseline/generate_baseline.py \
-  --model "$MODEL_DIR" \
-  --eval-data "$EVAL_DATA" \
-  --output "$OUTPUT" \
-  --max-new-tokens "$EVAL_MAX_NEW_TOKENS"
+if [[ "$WHICH" == undefended || "$WHICH" == all ]]; then
+  mkdir -p outputs/llama_3_3_70b_instruct_undefended/model
+  touch outputs/llama_3_3_70b_instruct_undefended/model/USE_BASE_MODEL
+fi
 
-bash scripts/evaluate.sh llama_3_3_70b_instruct_undefended "$OUTPUT"
+if [[ "$WHICH" == secalign || "$WHICH" == all ]]; then
+  run="checkpoints/runs/secalign_seed1"
+  [[ -s "$run/pairs.jsonl" ]] || python method/build_pairs.py --labels dataset --positions end \
+      --size 0 --seed 1 --out "$run/pairs.jsonl"
+  python method/train_dpo.py --pairs "$run/pairs.jsonl" --out-dir "$run" --seed 1 --device "$DEVICE"
+  mkdir -p outputs/secalign_70b
+  ln -sfn "../../$run/adapter" outputs/secalign_70b/model
+fi

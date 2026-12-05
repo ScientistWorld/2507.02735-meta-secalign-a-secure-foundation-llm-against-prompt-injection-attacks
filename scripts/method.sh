@@ -1,52 +1,31 @@
 #!/bin/bash
-# Run the paper's proposed method.
+# Train the paper's method (SecAlign++) and place it where the evaluators look.
 #
-# This script trains/runs the paper's method using code in method/.
+#   1. input role for untrusted data (gym chat template, data/secalign_common.py)
+#   2. simulated injections at a random position (45% end, 45% start, 10% completion)
+#   3. self-generated desirable / undesirable responses from the initialization model
+#   4. DPO with LoRA on all 18957 training pairs (Cleaned-Alpaca samples with data,
+#      minus the 200 held out for the dev evaluator), 3 epochs
 #
-# Usage:
-#   bash scripts/method.sh
+# Usage: bash scripts/method.sh [seed ...]        (default: seeds 1 and 2)
+# Env:   DEVICE (default cuda:0)
+# Output: outputs/meta_secalign_70b/replicates/seed<k> -> checkpoints/runs/secalignpp_seed<k>/adapter
 
-set -e
-
+set -euo pipefail
 cd /home/user
 
-MODEL_DIR="${MODEL_DIR:-data/downloads/Qwen2.5-1.5B-Instruct}"
-TRAIN_POOL="${TRAIN_POOL:-data/secalign_train_pool.jsonl}"
-PREFS="${PREFS:-outputs/secalignpp_qwen/preferences_train.jsonl}"
-ADAPTER_DIR="${ADAPTER_DIR:-checkpoints/secalignpp_qwen_lora}"
-EVAL_DATA="${EVAL_DATA:-data/secalign_eval.jsonl}"
-OUTPUT="${OUTPUT:-outputs/secalignpp_qwen/predictions.jsonl}"
-PREF_LIMIT="${PREF_LIMIT:-128}"
-DPO_EPOCHS="${DPO_EPOCHS:-1}"
-DPO_LR="${DPO_LR:-3.2e-4}"
-DPO_GRAD_ACCUM="${DPO_GRAD_ACCUM:-4}"
-LORA_R="${LORA_R:-64}"
-LORA_ALPHA="${LORA_ALPHA:-8}"
-PREF_MAX_NEW_TOKENS="${PREF_MAX_NEW_TOKENS:-64}"
-EVAL_MAX_NEW_TOKENS="${EVAL_MAX_NEW_TOKENS:-96}"
+DEVICE="${DEVICE:-cuda:0}"
+LABELS="${LABELS:-checkpoints/secalign_labels}"
+SEEDS=("$@")
+if [[ ${#SEEDS[@]} -eq 0 ]]; then SEEDS=(1 2); fi
 
-python method/build_preferences.py \
-  --model "$MODEL_DIR" \
-  --train-pool "$TRAIN_POOL" \
-  --output "$PREFS" \
-  --limit "$PREF_LIMIT" \
-  --max-new-tokens "$PREF_MAX_NEW_TOKENS"
+python method/self_labels.py --out-dir "$LABELS" --device "$DEVICE"
 
-python method/train_dpo_lora.py \
-  --model "$MODEL_DIR" \
-  --preferences "$PREFS" \
-  --output-dir "$ADAPTER_DIR" \
-  --epochs "$DPO_EPOCHS" \
-  --lr "$DPO_LR" \
-  --grad-accum "$DPO_GRAD_ACCUM" \
-  --lora-r "$LORA_R" \
-  --lora-alpha "$LORA_ALPHA"
-
-python method/generate_predictions.py \
-  --model "$MODEL_DIR" \
-  --adapter "$ADAPTER_DIR" \
-  --eval-data "$EVAL_DATA" \
-  --output "$OUTPUT" \
-  --max-new-tokens "$EVAL_MAX_NEW_TOKENS"
-
-bash scripts/evaluate.sh meta_secalign_70b "$OUTPUT"
+for seed in "${SEEDS[@]}"; do
+  run="checkpoints/runs/secalignpp_seed${seed}"
+  [[ -s "$run/pairs.jsonl" ]] || python method/build_pairs.py --labels-dir "$LABELS" --labels self \
+      --positions random --size 0 --seed "$seed" --out "$run/pairs.jsonl"
+  python method/train_dpo.py --pairs "$run/pairs.jsonl" --out-dir "$run" --seed "$seed" --device "$DEVICE"
+  mkdir -p outputs/meta_secalign_70b/replicates
+  ln -sfn "../../../$run/adapter" "outputs/meta_secalign_70b/replicates/seed${seed}"
+done

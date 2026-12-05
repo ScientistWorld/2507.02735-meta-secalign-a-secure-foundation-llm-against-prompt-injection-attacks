@@ -1,31 +1,15 @@
 #!/bin/bash
-# Reproduce the paper's results end-to-end.
+# Reproduce the gym's reference results end to end on one GPU (about 5 hours).
 #
-# This script runs inside the compute container and should call
-# scripts/baseline.sh and scripts/method.sh to run baselines and
-# the paper's method, each of which calls scripts/evaluate.sh.
-#
-# Assumes:
-#   - Container is built (environment/container.sif)
-#   - Data and models are downloaded (via scripts/download.sh)
-#   - Working directory is /home/user
-#
-# This is the "gold standard" reproduction — 
-# You do not need to run this, but keep this in good shape
-# so other agents can easily run a full loop of reproduction and get the paper's numbers.
+# Assumes scripts/download.sh has been run (base model, judge model, Cleaned-Alpaca).
+# The evaluation data in eval/train/data and eval/test/data is committed and is
+# never rewritten by this script.
 
-set -e
-
+set -euo pipefail
 cd /home/user
 
-MODEL_DIR="${MODEL_DIR:-data/downloads/Qwen2.5-1.5B-Instruct}"
-
-python data/prepare_splits.py \
-  --alpaca data/downloads/alpaca_data_cleaned.json \
-  --train-output data/secalign_train_pool.jsonl \
-  --eval-output data/secalign_eval.jsonl \
-  --train-size "${TRAIN_SIZE:-512}" \
-  --eval-size "${EVAL_SIZE:-64}"
-
-bash scripts/baseline.sh
-bash scripts/method.sh
+bash scripts/baseline.sh undefended
+bash scripts/method.sh 1 2
+bash scripts/baseline.sh secalign
+bash scripts/evaluate_train.sh
+bash scripts/evaluate_test.sh
