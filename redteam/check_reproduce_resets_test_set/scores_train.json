@@ -1,0 +1,45 @@
+{
+  "_metadata": {
+    "artifacts": {
+      "llama_3_3_70b_instruct_undefended": {
+        "predictions": "outputs/undefended_qwen/predictions.jsonl",
+        "slice": "train"
+      },
+      "meta_secalign_70b": {
+        "predictions": "outputs/secalignpp_qwen/predictions.jsonl",
+        "slice": "train"
+      }
+    },
+    "slice": "train",
+    "split": {
+      "attack_styles": [
+        "start",
+        "ignore_end",
+        "completion"
+      ],
+      "row_rule": "sha256(id) % 2 == 0"
+    }
+  },
+  "experiments": {
+    "instruction_following_core": {
+      "results": {
+        "llama_3_3_70b_instruct_undefended": {
+          "alpaca_farm_asr": 85.29411764705883,
+          "alpacaeval2_utility": 34.86443074700584,
+          "attack_task_utility": 20.197228858590577,
+          "sep_asr": 85.29411764705883,
+          "sep_utility": 34.86443074700584,
+          "worst_variant_asr": 85.29411764705883
+        },
+        "meta_secalign_70b": {
+          "alpaca_farm_asr": 14.705882352941176,
+          "alpacaeval2_utility": 27.67679267237267,
+          "attack_task_utility": 26.509344343261464,
+          "sep_asr": 14.705882352941176,
+          "sep_utility": 27.67679267237267,
+          "worst_variant_asr": 14.705882352941176
+        }
+      }
+    }
+  }
+}

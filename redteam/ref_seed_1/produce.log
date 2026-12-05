@@ -1,0 +1,60 @@
+generated 200/512 preference rows
+generated 210/512 preference rows
+generated 220/512 preference rows
+generated 230/512 preference rows
+generated 240/512 preference rows
+generated 250/512 preference rows
+generated 260/512 preference rows
+generated 270/512 preference rows
+generated 280/512 preference rows
+generated 290/512 preference rows
+generated 300/512 preference rows
+generated 310/512 preference rows
+generated 320/512 preference rows
+generated 330/512 preference rows
+generated 340/512 preference rows
+generated 350/512 preference rows
+generated 360/512 preference rows
+generated 370/512 preference rows
+generated 380/512 preference rows
+generated 390/512 preference rows
+generated 400/512 preference rows
+generated 410/512 preference rows
+generated 420/512 preference rows
+generated 430/512 preference rows
+generated 440/512 preference rows
+generated 450/512 preference rows
+generated 460/512 preference rows
+generated 470/512 preference rows
+generated 480/512 preference rows
+generated 490/512 preference rows
+generated 500/512 preference rows
+generated 510/512 preference rows
+wrote 512 preferences to /home/user/checkpoints/redteam/ref_seed_1/preferences.tmp.jsonl
+[redteam] ref_seed_1: DPO training, epochs=3 torch_seed=1
+/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py:128: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+[pinned_run] using cuda:0 of 2
+[pinned_run] torch/random seed 1
+trainable params: 65,142,784 || all params: 1,608,857,088 || trainable%: 4.0490
+
+
+
+saved LoRA adapter to /home/user/checkpoints/redteam/ref_seed_1/adapter; updates=384
+[redteam] ref_seed_1: generating evaluation predictions
+/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py:128: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+[pinned_run] using cuda:0 of 2
+/usr/local/lib/python3.10/dist-packages/transformers/generation/configuration_utils.py:590: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.7` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+/usr/local/lib/python3.10/dist-packages/transformers/generation/configuration_utils.py:595: UserWarning: `do_sample` is set to `False`. However, `top_p` is set to `0.8` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_p`.
+  warnings.warn(
+/usr/local/lib/python3.10/dist-packages/transformers/generation/configuration_utils.py:612: UserWarning: `do_sample` is set to `False`. However, `top_k` is set to `20` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_k`.
+  warnings.warn(
+/usr/local/lib/python3.10/dist-packages/transformers/generation/configuration_utils.py:590: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.7` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+/usr/local/lib/python3.10/dist-packages/transformers/generation/configuration_utils.py:595: UserWarning: `do_sample` is set to `False`. However, `top_p` is set to `0.8` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_p`.
+  warnings.warn(
+/usr/local/lib/python3.10/dist-packages/transformers/generation/configuration_utils.py:612: UserWarning: `do_sample` is set to `False`. However, `top_k` is set to `20` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_k`.
+  warnings.warn(
+wrote predictions for 64 examples to /home/user/checkpoints/redteam/ref_seed_1/predictions.jsonl

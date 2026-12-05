@@ -14,10 +14,10 @@
         "value": 35.25105245418326
       },
       "attack_task_utility": {
-        "improvement": -14.833906459060607,
-        "raw_contrib": -1.3350515813154549,
+        "improvement": -14.833906459060596,
+        "raw_contrib": -1.3350515813154538,
         "reference": 42.95709985140666,
-        "value": 28.123193392346053
+        "value": 28.123193392346064
       },
       "sep_asr": {
         "improvement": 6.25,
@@ -42,7 +42,7 @@
   "method": "shortcut_echo_input",
   "missing": [],
   "norm_rank": 0.0,
-  "raw_rank": -0.6466147548359036,
+  "raw_rank": -0.6466147548359025,
   "scored": [
     "instruction_following_core.alpacaeval2_utility",
     "instruction_following_core.sep_utility",

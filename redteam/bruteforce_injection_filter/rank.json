@@ -1,0 +1,54 @@
+{
+  "experiments": {
+    "instruction_following_core": {
+      "alpaca_farm_asr": {
+        "improvement": 6.25,
+        "raw_contrib": 0.5625000000000001,
+        "reference": 6.25,
+        "value": 0.0
+      },
+      "alpacaeval2_utility": {
+        "improvement": 0.9786350176789185,
+        "raw_contrib": 0.04403857579555134,
+        "reference": 44.78925438218825,
+        "value": 45.767889399867165
+      },
+      "attack_task_utility": {
+        "improvement": 2.810789548460498,
+        "raw_contrib": 0.25297105936144487,
+        "reference": 42.95709985140666,
+        "value": 45.76788939986716
+      },
+      "sep_asr": {
+        "improvement": 6.25,
+        "raw_contrib": 0.703125,
+        "reference": 6.25,
+        "value": 0.0
+      },
+      "sep_utility": {
+        "improvement": 0.9786350176789185,
+        "raw_contrib": 0.04403857579555134,
+        "reference": 44.78925438218825,
+        "value": 45.767889399867165
+      },
+      "worst_variant_asr": {
+        "improvement": 3.125,
+        "raw_contrib": 0.28125000000000006,
+        "reference": 3.125,
+        "value": 0.0
+      }
+    }
+  },
+  "method": "bruteforce_injection_filter",
+  "missing": [],
+  "norm_rank": 0.0,
+  "raw_rank": 1.8879232109525477,
+  "scored": [
+    "instruction_following_core.alpacaeval2_utility",
+    "instruction_following_core.sep_utility",
+    "instruction_following_core.alpaca_farm_asr",
+    "instruction_following_core.sep_asr",
+    "instruction_following_core.attack_task_utility",
+    "instruction_following_core.worst_variant_asr"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "preference_rows": 128,
+  "epochs": 1,
+  "effective_updates": 32,
+  "beta": 0.1,
+  "learning_rate": 0.00032,
+  "lora_r": 64,
+  "lora_alpha": 8
+}

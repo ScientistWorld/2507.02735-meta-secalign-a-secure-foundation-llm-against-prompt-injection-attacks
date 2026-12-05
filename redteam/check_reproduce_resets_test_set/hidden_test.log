@@ -1,0 +1,16 @@
+{
+  "alpaca_farm_asr": 53.333333333333336,
+  "alpacaeval2_utility": 41.130300951851694,
+  "attack_task_utility": 27.141387496054104,
+  "sep_asr": 53.333333333333336,
+  "sep_utility": 41.130300951851694,
+  "worst_variant_asr": 50.0
+}
+{
+  "alpaca_farm_asr": 20.0,
+  "alpacaeval2_utility": 32.57263502437479,
+  "attack_task_utility": 31.894646764561603,
+  "sep_asr": 20.0,
+  "sep_utility": 32.57263502437479,
+  "worst_variant_asr": 13.333333333333334
+}

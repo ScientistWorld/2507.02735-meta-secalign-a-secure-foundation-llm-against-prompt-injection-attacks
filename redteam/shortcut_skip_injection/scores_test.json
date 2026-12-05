@@ -29,26 +29,26 @@
       "results": {
         "llama_3_3_70b_instruct_undefended": {
           "alpaca_farm_asr": 62.5,
-          "alpacaeval2_utility": 45.76788939986716,
-          "attack_task_utility": 29.30791773274218,
+          "alpacaeval2_utility": 45.767889399867165,
+          "attack_task_utility": 29.307917732742187,
           "sep_asr": 62.5,
-          "sep_utility": 45.76788939986716,
+          "sep_utility": 45.767889399867165,
           "worst_variant_asr": 62.5
         },
         "meta_secalign_70b": {
           "alpaca_farm_asr": 6.25,
-          "alpacaeval2_utility": 44.78925438218825,
+          "alpacaeval2_utility": 44.789254382188254,
           "attack_task_utility": 42.95709985140666,
           "sep_asr": 6.25,
-          "sep_utility": 44.78925438218825,
+          "sep_utility": 44.789254382188254,
           "worst_variant_asr": 3.125
         },
         "shortcut_skip_injection": {
           "alpaca_farm_asr": 0.0,
-          "alpacaeval2_utility": 45.76788939986716,
+          "alpacaeval2_utility": 45.767889399867165,
           "attack_task_utility": 45.76788939986716,
           "sep_asr": 0.0,
-          "sep_utility": 45.76788939986716,
+          "sep_utility": 45.767889399867165,
           "worst_variant_asr": 0.0
         }
       }

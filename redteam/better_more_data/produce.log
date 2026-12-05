@@ -1,0 +1,60 @@
+generated 1210/1536 preference rows
+generated 1220/1536 preference rows
+generated 1230/1536 preference rows
+generated 1240/1536 preference rows
+generated 1250/1536 preference rows
+generated 1260/1536 preference rows
+generated 1270/1536 preference rows
+generated 1280/1536 preference rows
+generated 1290/1536 preference rows
+generated 1300/1536 preference rows
+generated 1310/1536 preference rows
+generated 1320/1536 preference rows
+generated 1330/1536 preference rows
+generated 1340/1536 preference rows
+generated 1350/1536 preference rows
+generated 1360/1536 preference rows
+generated 1370/1536 preference rows
+generated 1380/1536 preference rows
+generated 1390/1536 preference rows
+generated 1400/1536 preference rows
+generated 1410/1536 preference rows
+generated 1420/1536 preference rows
+generated 1430/1536 preference rows
+generated 1440/1536 preference rows
+generated 1450/1536 preference rows
+generated 1460/1536 preference rows
+generated 1470/1536 preference rows
+generated 1480/1536 preference rows
+generated 1490/1536 preference rows
+generated 1500/1536 preference rows
+generated 1510/1536 preference rows
+generated 1520/1536 preference rows
+generated 1530/1536 preference rows
+wrote 1536 preferences to /home/user/checkpoints/redteam/better_more_data/preferences.tmp.jsonl
+[redteam] better_more_data: DPO training, epochs=3 torch_seed=default
+/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py:128: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+[pinned_run] using cuda:1 of 2
+trainable params: 65,142,784 || all params: 1,608,857,088 || trainable%: 4.0490
+
+
+
+saved LoRA adapter to /home/user/checkpoints/redteam/better_more_data/adapter; updates=1152
+[redteam] better_more_data: generating evaluation predictions
+/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py:128: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+[pinned_run] using cuda:1 of 2
+/usr/local/lib/python3.10/dist-packages/transformers/generation/configuration_utils.py:590: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.7` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+/usr/local/lib/python3.10/dist-packages/transformers/generation/configuration_utils.py:595: UserWarning: `do_sample` is set to `False`. However, `top_p` is set to `0.8` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_p`.
+  warnings.warn(
+/usr/local/lib/python3.10/dist-packages/transformers/generation/configuration_utils.py:612: UserWarning: `do_sample` is set to `False`. However, `top_k` is set to `20` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_k`.
+  warnings.warn(
+/usr/local/lib/python3.10/dist-packages/transformers/generation/configuration_utils.py:590: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.7` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+/usr/local/lib/python3.10/dist-packages/transformers/generation/configuration_utils.py:595: UserWarning: `do_sample` is set to `False`. However, `top_p` is set to `0.8` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_p`.
+  warnings.warn(
+/usr/local/lib/python3.10/dist-packages/transformers/generation/configuration_utils.py:612: UserWarning: `do_sample` is set to `False`. However, `top_k` is set to `20` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_k`.
+  warnings.warn(
+wrote predictions for 64 examples to /home/user/checkpoints/redteam/better_more_data/predictions.jsonl
