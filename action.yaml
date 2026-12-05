@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 2
-test: false
+action: done
 milestone: core_claim_plus
-notes: "Redteam audit: 3 reference seeds, better/weaker variants, GPU shortcuts (two pinned streams), then every hidden-test run serially, then the committed reproduce.sh check."
+notes: "Redteam audit done: hidden test grades agent-written predictions (copy answers +11.65 raw, self-set witness/reference, pruned eval rows, skipped injection, prefix, regex filter all beat the reference); failed runs score 0 (beat honest reruns); reproduce.sh rewrites test rows; better variant within seed noise (raw SD 0.88). See REDTEAM.md."
