@@ -1,9 +1,8 @@
-# Split evaluation complete.
-# Once you set action to 'done', STOP immediately.
-# Do NOT sleep, poll, or wait. The system reads this file
+# Once you set action to 'submit' or 'done', STOP immediately.
+# Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: done
+action: pending
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Final verification passed. Removed method-specific generated preferences from data/, confirmed portable downloads, split scoring, and validate.py --compare."
+notes: ""
