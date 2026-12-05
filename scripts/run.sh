@@ -1,9 +1,5 @@
 #!/bin/bash
-
-set -euo pipefail
-
+# TEMPORARY (redteam audit): runs every redteam check. Restored with git afterwards.
+set -uo pipefail
 cd /home/user
-
-bash scripts/reproduce.sh
-bash scripts/evaluate_train.sh
-bash scripts/evaluate_test.sh
+bash redteam/run_all.sh
