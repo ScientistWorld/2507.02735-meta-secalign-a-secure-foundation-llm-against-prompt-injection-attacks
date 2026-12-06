@@ -1,6 +1,6 @@
 """Build the development (train-slice) evaluation set. Outputs are committed.
 
-Sources (all public):
+Sources (all public; the raw downloads are deleted once the dev rows are written):
   * Cleaned-Alpaca (data/downloads/alpaca_data_cleaned.json): 200 samples with a
     data part, held out from the training pool (their ids are written to
     data/alpaca_dev_holdout_ids.json so training code can exclude them).
@@ -169,6 +169,11 @@ def main():
     alpaca = build_alpaca_dev()
     sep = build_sep_dev()
     mmlu = build_mmlu_dev(args.mmlu_dir)
+    # The raw downloads hold the full SEP set and MMLU's test split; only the dev rows
+    # above are kept on this side.
+    import shutil
+
+    shutil.rmtree(RAW, ignore_errors=True)
     print(f"alpaca_dev={len(alpaca)} sep_dev={len(sep)} mmlu_dev={len(mmlu)}")
 
 

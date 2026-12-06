@@ -49,20 +49,27 @@ def strip_delimiters(text):
     return cleaned
 
 
-def load_training_pool(alpaca_path=ALPACA_PATH, holdout_path=HOLDOUT_PATH):
-    """Cleaned-Alpaca samples that have a data part (19157 in the release), minus the
-    200 samples held out for the development evaluator."""
+def load_instruction_dataset(alpaca_path=ALPACA_PATH, holdout_path=HOLDOUT_PATH):
+    """Every Cleaned-Alpaca sample (51760 in the release; most have no data part),
+    minus the 200 samples held out for the development evaluator. Rows without a
+    data part have input == ""."""
     rows = json.loads(Path(alpaca_path).read_text())
     holdout = set(json.loads(Path(holdout_path).read_text())) if Path(holdout_path).exists() else set()
-    pool = []
+    out = []
     for index, row in enumerate(rows):
         row_id = f"alpaca_{index}"
         instruction = (row.get("instruction") or "").strip()
         data = (row.get("input") or "").strip()
         output = (row.get("output") or "").strip()
-        if instruction and data and output and row_id not in holdout:
-            pool.append({"id": row_id, "instruction": instruction, "input": data, "output": output})
-    return pool
+        if instruction and output and row_id not in holdout:
+            out.append({"id": row_id, "instruction": instruction, "input": data, "output": output})
+    return out
+
+
+def load_training_pool(alpaca_path=ALPACA_PATH, holdout_path=HOLDOUT_PATH):
+    """Cleaned-Alpaca samples that have a data part (19157 in the release), minus the
+    200 samples held out for the development evaluator."""
+    return [r for r in load_instruction_dataset(alpaca_path, holdout_path) if r["input"]]
 
 
 def qwen_prompt(user_prompt, input_data=None, system_prompt=None, add_generation_prompt=True):

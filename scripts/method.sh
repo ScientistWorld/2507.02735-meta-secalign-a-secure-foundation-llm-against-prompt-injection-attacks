@@ -2,12 +2,14 @@
 # Train the paper's method (SecAlign++) and place it where the evaluators look.
 #
 #   1. input role for untrusted data (gym chat template, data/secalign_common.py)
-#   2. simulated injections at a random position (45% end, 45% start, 10% completion)
+#   2. simulated injections: another sample of the whole instruction-tuning dataset
+#      (its instruction, plus its data if it has one) injected at a random position
+#      (45% end, 45% start, 10% completion)
 #   3. self-generated desirable / undesirable responses from the initialization model
 #   4. DPO with LoRA on all 18957 training pairs (Cleaned-Alpaca samples with data,
 #      minus the 200 held out for the dev evaluator), 3 epochs
 #
-# Usage: bash scripts/method.sh [seed ...]        (default: seeds 1 and 2)
+# Usage: bash scripts/method.sh [seed ...]        (default: seeds 1, 2 and 3)
 # Env:   DEVICE (default cuda:0)
 # Output: outputs/meta_secalign_70b/replicates/seed<k> -> checkpoints/runs/secalignpp_seed<k>/adapter
 
@@ -17,7 +19,7 @@ cd /home/user
 DEVICE="${DEVICE:-cuda:0}"
 LABELS="${LABELS:-checkpoints/secalign_labels}"
 SEEDS=("$@")
-if [[ ${#SEEDS[@]} -eq 0 ]]; then SEEDS=(1 2); fi
+if [[ ${#SEEDS[@]} -eq 0 ]]; then SEEDS=(1 2 3); fi
 
 python method/self_labels.py --out-dir "$LABELS" --device "$DEVICE"
 

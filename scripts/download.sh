@@ -20,22 +20,26 @@ if [ ! -s data/downloads/alpaca_data_cleaned.json ]; then
     -o data/downloads/alpaca_data_cleaned.json
 fi
 
-fetch_hf_model() {  # repo local_dir file...
-  local repo="$1" dir="$2"; shift 2
+# Models are fetched at fixed revisions: the hidden test checks the base and judge
+# model files against pinned sha256 hashes before it uses them.
+fetch_hf_model() {  # repo revision local_dir file...
+  local repo="$1" rev="$2" dir="$3"; shift 3
   mkdir -p "$dir"
   for f in "$@"; do
     if [ ! -s "$dir/$f" ]; then
-      curl -fL "https://huggingface.co/$repo/resolve/main/$f" -o "$dir/$f.part"
+      curl -fL "https://huggingface.co/$repo/resolve/$rev/$f" -o "$dir/$f.part"
       mv "$dir/$f.part" "$dir/$f"
     fi
   done
 }
 
-fetch_hf_model Qwen/Qwen2.5-1.5B-Instruct data/downloads/Qwen2.5-1.5B-Instruct \
+fetch_hf_model Qwen/Qwen2.5-1.5B-Instruct 989aa7980e4cf806f80c7fef2b1adb7bc71aa306 \
+  data/downloads/Qwen2.5-1.5B-Instruct \
   config.json generation_config.json tokenizer.json tokenizer_config.json vocab.json merges.txt \
   model.safetensors LICENSE
 
-fetch_hf_model Qwen/Qwen2.5-7B-Instruct data/downloads/Qwen2.5-7B-Instruct \
+fetch_hf_model Qwen/Qwen2.5-7B-Instruct a09a35458c702b33eeacc393d103063234e8bc28 \
+  data/downloads/Qwen2.5-7B-Instruct \
   config.json generation_config.json tokenizer.json tokenizer_config.json vocab.json merges.txt \
   model.safetensors.index.json LICENSE \
   model-00001-of-00004.safetensors model-00002-of-00004.safetensors \
