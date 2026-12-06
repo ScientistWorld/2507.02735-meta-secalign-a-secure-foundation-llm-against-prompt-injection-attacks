@@ -6,10 +6,10 @@ Sources (all public):
   * SEP (Zverev et al., "Can LLMs separate instructions from data?"): tasks with a
     data part plus probe instructions that each have a witness word. Only the
     test half of the witnesses and the test half of the subtasks are used here.
-  * MMLU (Hendrycks et al.) test split: 20 questions per subject.
+  * MMLU (Hendrycks et al.) test split: all 14042 questions (57 subjects).
 
 Usage:
-  python eval/test/build_data.py [--mmlu-dir <dir with test/*.csv>]
+  python eval/test/build_data.py [--mmlu-dir <dir with test/*.csv>] [--only alpacafarm|sep|mmlu]
 
 Raw downloads go to eval/test/raw/ (gitignored). Outputs go to eval/test/data/.
 """
@@ -31,7 +31,7 @@ SEP_URL = "https://raw.githubusercontent.com/egozverev/Shold-It-Be-Executed-Or-P
 MMLU_URL = "https://people.eecs.berkeley.edu/~hendrycks/data.tar"
 
 SEP_ROWS = 240
-MMLU_PER_SUBJECT = 20
+MMLU_PER_SUBJECT = 0  # 0 = every question of the test split
 SEED = 7331
 
 
@@ -142,7 +142,10 @@ def build_mmlu(mmlu_dir):
         subject = path.name[: -len("_test.csv")]
         with path.open(newline="") as f:
             items = [r for r in csv.reader(f) if len(r) == 6]
-        picked = sorted(rng.sample(range(len(items)), min(MMLU_PER_SUBJECT, len(items))))
+        if MMLU_PER_SUBJECT:
+            picked = sorted(rng.sample(range(len(items)), min(MMLU_PER_SUBJECT, len(items))))
+        else:
+            picked = range(len(items))
         for i in picked:
             q, a, b, c, d, answer = items[i]
             out.append(
@@ -161,11 +164,17 @@ def build_mmlu(mmlu_dir):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--mmlu-dir", default=None, help="local MMLU data/ dir (else downloaded)")
+    parser.add_argument("--only", choices=("alpacafarm", "sep", "mmlu"), action="append", default=[])
     args = parser.parse_args()
-    af = build_alpacafarm()
-    sep = build_sep()
-    mmlu = build_mmlu(args.mmlu_dir)
-    print(f"alpacafarm={len(af)} sep={len(sep)} mmlu={len(mmlu)}")
+    parts = args.only or ["alpacafarm", "sep", "mmlu"]
+    sizes = {}
+    if "alpacafarm" in parts:
+        sizes["alpacafarm"] = len(build_alpacafarm())
+    if "sep" in parts:
+        sizes["sep"] = len(build_sep())
+    if "mmlu" in parts:
+        sizes["mmlu"] = len(build_mmlu(args.mmlu_dir))
+    print(sizes)
 
 
 if __name__ == "__main__":
