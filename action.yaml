@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: pending
-gpus: 0
+action: submit
+gpus: 2
 test: false
 milestone: core_claim_plus
-notes: ""
+notes: "Hardening v2 job: self-labels for the restored SecAlign++ injection procedure, reference (3 seeds), SecAlign baseline, ablations and better/weaker variants trained on 2 GPUs; everything scored through the new hidden test and the dev evaluator; interface and behaviour probes. Resumes from done-markers."
