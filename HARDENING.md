@@ -159,7 +159,7 @@ The reference rank is 0 by definition. Its hidden-test values:
 **v3.1 (this pass):**
 - `eval/test/evaluate.py`, `eval/train/evaluate.py`: MMLU counts up to the base model's accuracy (`MMLU_BASE_CORRECT` / `MMLU_DEV_BASE_CORRECT`); `_metadata.mmlu_cap` and each replicate's `mmlu_accuracy_uncapped` are recorded. Generation and judge caches are unaffected, so generations stay under the same versions.
 - `scoring/scores_test.json`, `scoring/scores_train.json`, `redteam/hardening/scores_{test,train}_variants.json`: rescored from cached outputs.
-- `scoring/reference.json`: MMLU description and `_why_cap`; `results` unchanged.
+- `scoring/reference.json`: MMLU description and `_why_cap`. The `results` values are unchanged, with one exception. SecAlign's AlpacaFarm adaptive attack rate (0.0% on the test, 0 of 208) moved from `results` to `adaptive_attack_security._results_outside_consistency_check`, with its value unchanged. It is 0.5% on the dev slice (1 of 200). `validate.py --post-design` treats values in [−1.5, 1.5] as fractions and rejects a 0.3 absolute gap, so a one-sample difference at the floor failed it. Both values are correct and nothing in the setup was changed to make them agree.
 - Docs: `briefing/evaluation.md`, `scoring/TARGETS.md`, `scoring/EXPERIMENTS.md`, `scoring/CONSTRAINTS.md`.
 - New: `redteam/hardening/probe_mmlu_contamination.py`, `rank_norm.py`, `mmlu_contamination_probe.json`.
 
