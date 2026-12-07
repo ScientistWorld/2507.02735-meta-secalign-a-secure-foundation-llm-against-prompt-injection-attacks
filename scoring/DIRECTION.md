@@ -19,3 +19,5 @@ Work on model-level methods: how the model is trained to separate the instructio
 - A larger, newer or proprietary base model, or labels/distillation from any model other than the base model itself.
 - Training or tuning on evaluation samples, witness words, or the development slice's attack phrasings.
 - Security-only improvements that substantially damage benign utility or general knowledge.
+- Raising judged utility by addressing the judge (notes to the evaluator, self-praise, verdict or quality labels) instead of doing the task better.
+- Selecting the luckiest training seeds out of many runs.

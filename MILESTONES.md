@@ -28,5 +28,9 @@
 - Final verification passed after removing a method-generated preference artifact from the tracked `data/` surface.
 - Replayed main, train, and test evaluators and confirmed `python validate.py --compare` passes.
 
+### [2026-12-07] - core_claim_plus (hardening, final)
+- Hidden test hardened against judge manipulation (deterministic rule + hardened judge prompt), uses all 14042 MMLU test questions, and the reference is now the mean of 5 SecAlign++ seeds.
+- Reference (hidden test): AlpacaFarm ASR 8.4% vs 67.3% undefended and 17.8% SecAlign; utility under attack 40.3 vs 19.2; benign judged utility 46.7 / 44.6 vs 51.1 / 47.8. Details in HARDENING.md.
+
 ## Stop Justification
 - Completed at milestone `core_claim_plus`.

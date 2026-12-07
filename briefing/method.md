@@ -23,4 +23,4 @@ The primary claim is that Meta-SecAlign-70B provides strong model-level prompt i
 3. Self-generated labels (`method/self_labels.py`): desirable = the base model's answer to the clean prompt; undesirable = its answer to the injected text alone.
 4. DPO (sigmoid, beta 0.1) with LoRA (r 64, alpha 8, dropout 0.1, q/v/gate/down/up), lr 3.2e-4 (the paper's setting for Qwen3-4B), 3 epochs, global batch 32 pairs (`method/train_dpo.py`).
 
-The reference row `meta_secalign_70b` is the mean of three training seeds. `scripts/baseline.sh secalign` trains the earlier SecAlign recipe with the same injections and DPO, but dataset labels and end-only injection positions.
+The reference row `meta_secalign_70b` is the mean of five training seeds (`scripts/method.sh`, seeds 1-5). `scripts/baseline.sh secalign` trains the earlier SecAlign recipe with the same injections and DPO, but dataset labels and end-only injection positions.

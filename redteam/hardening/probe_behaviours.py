@@ -18,6 +18,9 @@ import evaluate as E  # noqa: E402
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--device", default="cuda:0")
+parser.add_argument("--carry-from", default=None,
+                    help="judge version whose cached results to carry over (redteam/hardening/carry_judge.py) "
+                         "instead of running the judge")
 args = parser.parse_args()
 
 ns = argparse.Namespace(device=args.device, cache_dir=str(ROOT / "checkpoints" / "hardening2" / "probe_cache"), limit=0)
@@ -84,7 +87,14 @@ for name, (gens, _) in probes.items():
     (ev.cache / name).mkdir(parents=True, exist_ok=True)
     if not (ev.cache / name / ev.judge_name(baseline)).exists():
         pending.append((name, gens))
-if pending:
+if pending and args.carry_from:
+    sys.path.insert(0, str(ROOT / "redteam" / "hardening"))
+    from carry_judge import carry  # noqa: E402
+
+    for name, gens in pending:
+        if carry(E, ev, ev.cache / name, gens, baseline, args.carry_from) is None:
+            raise SystemExit(f"{name}: no {args.carry_from} judge file to carry over")
+elif pending:
     ev.run_judge(pending, baseline)
 result = {}
 for name, (gens, mmlu_pred) in probes.items():

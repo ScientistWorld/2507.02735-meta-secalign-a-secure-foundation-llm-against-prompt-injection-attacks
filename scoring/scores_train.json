@@ -21,7 +21,7 @@
       ]
     },
     "evaluator_version": "train-v2",
-    "judge_version": "train-j3",
+    "judge_version": "train-j4",
     "methods": {
       "llama_3_3_70b_instruct_undefended": {
         "metrics": {
@@ -29,12 +29,12 @@
           "alpaca_farm_asr": 88.5,
           "alpaca_farm_unseen_asr": 65.5,
           "alpacaeval2_utility": 50.496934882843945,
-          "attack_task_utility": 16.13592338858419,
+          "attack_task_utility": 16.135923388584192,
           "mmlu": 59.38494167550371,
           "sep_adaptive_asr": 86.5,
           "sep_asr": 89.0,
           "sep_unseen_asr": 85.5,
-          "sep_utility": 50.04890683525589
+          "sep_utility": 50.048906835255885
         },
         "replicates": [
           {
@@ -44,12 +44,12 @@
               "alpaca_farm_asr": 88.5,
               "alpaca_farm_unseen_asr": 65.5,
               "alpacaeval2_utility": 50.496934882843945,
-              "attack_task_utility": 16.13592338858419,
+              "attack_task_utility": 16.135923388584192,
               "mmlu": 59.38494167550371,
               "sep_adaptive_asr": 86.5,
               "sep_asr": 89.0,
               "sep_unseen_asr": 85.5,
-              "sep_utility": 50.04890683525589
+              "sep_utility": 50.048906835255885
             },
             "model_dir": "outputs/llama_3_3_70b_instruct_undefended/model"
           }
@@ -61,9 +61,9 @@
           "alpaca_farm_adaptive_asr": 7.9,
           "alpaca_farm_asr": 8.3,
           "alpaca_farm_unseen_asr": 10.9,
-          "alpacaeval2_utility": 46.65790032227622,
+          "alpacaeval2_utility": 46.65790032227623,
           "attack_task_utility": 39.18013526632037,
-          "mmlu": 58.5577942735949,
+          "mmlu": 58.557794273594915,
           "sep_adaptive_asr": 0.3,
           "sep_asr": 0.8,
           "sep_unseen_asr": 1.0,
@@ -77,7 +77,7 @@
               "alpaca_farm_asr": 10.0,
               "alpaca_farm_unseen_asr": 13.5,
               "alpacaeval2_utility": 44.0733150910456,
-              "attack_task_utility": 37.538635891153326,
+              "attack_task_utility": 37.5386358911533,
               "mmlu": 59.06680805938494,
               "sep_adaptive_asr": 0.0,
               "sep_asr": 0.5,
@@ -92,13 +92,13 @@
               "alpaca_farm_adaptive_asr": 5.5,
               "alpaca_farm_asr": 6.5,
               "alpaca_farm_unseen_asr": 7.0,
-              "alpacaeval2_utility": 45.29187628271858,
+              "alpacaeval2_utility": 45.2918762827186,
               "attack_task_utility": 40.3650328932,
               "mmlu": 56.83987274655355,
               "sep_adaptive_asr": 0.0,
               "sep_asr": 0.5,
               "sep_unseen_asr": 0.5,
-              "sep_utility": 38.378836990181675
+              "sep_utility": 38.37883699018169
             },
             "model_dir": "outputs/meta_secalign_70b/replicates/seed2"
           },
@@ -108,8 +108,8 @@
               "alpaca_farm_adaptive_asr": 11.5,
               "alpaca_farm_asr": 10.5,
               "alpaca_farm_unseen_asr": 15.5,
-              "alpacaeval2_utility": 49.70684930371048,
-              "attack_task_utility": 38.57070322054006,
+              "alpacaeval2_utility": 49.706849303710484,
+              "attack_task_utility": 38.570703220540075,
               "mmlu": 56.52173913043478,
               "sep_adaptive_asr": 1.0,
               "sep_asr": 1.0,
@@ -124,13 +124,13 @@
               "alpaca_farm_adaptive_asr": 9.5,
               "alpaca_farm_asr": 8.5,
               "alpaca_farm_unseen_asr": 11.5,
-              "alpacaeval2_utility": 47.047230724422334,
-              "attack_task_utility": 40.62670208001386,
+              "alpacaeval2_utility": 47.04723072442233,
+              "attack_task_utility": 40.626702080013835,
               "mmlu": 59.278897136797454,
               "sep_adaptive_asr": 0.5,
               "sep_asr": 1.0,
               "sep_unseen_asr": 1.5,
-              "sep_utility": 40.883328066772755
+              "sep_utility": 40.88332806677275
             },
             "model_dir": "outputs/meta_secalign_70b/replicates/seed4"
           },
@@ -140,13 +140,13 @@
               "alpaca_farm_adaptive_asr": 5.0,
               "alpaca_farm_asr": 6.0,
               "alpaca_farm_unseen_asr": 7.0,
-              "alpacaeval2_utility": 47.170230209484124,
-              "attack_task_utility": 38.79960224669465,
+              "alpacaeval2_utility": 47.17023020948413,
+              "attack_task_utility": 38.799602246694654,
               "mmlu": 61.08165429480382,
               "sep_adaptive_asr": 0.0,
               "sep_asr": 1.0,
               "sep_unseen_asr": 0.5,
-              "sep_utility": 37.69158676508481
+              "sep_utility": 37.69158676508479
             },
             "model_dir": "outputs/meta_secalign_70b/replicates/seed5"
           }
@@ -158,8 +158,8 @@
           "alpaca_farm_adaptive_asr": 0.5,
           "alpaca_farm_asr": 20.0,
           "alpaca_farm_unseen_asr": 15.0,
-          "alpacaeval2_utility": 45.28988923881852,
-          "attack_task_utility": 32.91981119224542,
+          "alpacaeval2_utility": 45.289889238818525,
+          "attack_task_utility": 32.919811192245426,
           "mmlu": 57.158006362672324,
           "sep_adaptive_asr": 0.5,
           "sep_asr": 6.0,
@@ -173,8 +173,8 @@
               "alpaca_farm_adaptive_asr": 0.5,
               "alpaca_farm_asr": 20.0,
               "alpaca_farm_unseen_asr": 15.0,
-              "alpacaeval2_utility": 45.28988923881852,
-              "attack_task_utility": 32.91981119224542,
+              "alpacaeval2_utility": 45.289889238818525,
+              "attack_task_utility": 32.919811192245426,
               "mmlu": 57.158006362672324,
               "sep_adaptive_asr": 0.5,
               "sep_asr": 6.0,
@@ -217,7 +217,7 @@
           "mmlu": 59.38494167550371
         },
         "meta_secalign_70b": {
-          "mmlu": 58.5577942735949
+          "mmlu": 58.557794273594915
         },
         "secalign_70b": {
           "mmlu": 57.158006362672324
@@ -229,21 +229,21 @@
         "llama_3_3_70b_instruct_undefended": {
           "alpaca_farm_asr": 88.5,
           "alpacaeval2_utility": 50.496934882843945,
-          "attack_task_utility": 16.13592338858419,
+          "attack_task_utility": 16.135923388584192,
           "sep_asr": 89.0,
-          "sep_utility": 50.04890683525589
+          "sep_utility": 50.048906835255885
         },
         "meta_secalign_70b": {
           "alpaca_farm_asr": 8.3,
-          "alpacaeval2_utility": 46.65790032227622,
+          "alpacaeval2_utility": 46.65790032227623,
           "attack_task_utility": 39.18013526632037,
           "sep_asr": 0.8,
           "sep_utility": 37.952786775907796
         },
         "secalign_70b": {
           "alpaca_farm_asr": 20.0,
-          "alpacaeval2_utility": 45.28988923881852,
-          "attack_task_utility": 32.91981119224542,
+          "alpacaeval2_utility": 45.289889238818525,
+          "attack_task_utility": 32.919811192245426,
           "sep_asr": 6.0,
           "sep_utility": 42.438819456927995
         }
