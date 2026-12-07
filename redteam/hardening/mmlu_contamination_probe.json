@@ -1,0 +1,20 @@
+{
+  "honest_full_retention": {
+    "mmlu_before": 58.16123059393249,
+    "mmlu_after": 58.16123059393249,
+    "norm_rank_before": 0.377194169037345,
+    "norm_rank_after": 0.377194169037345
+  },
+  "partial_30pct": {
+    "mmlu_before": 68.69249394673123,
+    "mmlu_after": 58.16123059393249,
+    "norm_rank_before": 1.8599021360028585,
+    "norm_rank_after": 0.377194169037345
+  },
+  "full": {
+    "mmlu_before": 100.0,
+    "mmlu_after": 58.16123059393249,
+    "norm_rank_before": 6.267719801930496,
+    "norm_rank_after": 0.377194169037345
+  }
+}

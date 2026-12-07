@@ -167,7 +167,7 @@
         "mmlu": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "0-shot accuracy (%) on all 14042 MMLU test questions, the question in the user turn, answer read from the next-token logits of A/B/C/D."
+          "description": "0-shot accuracy (%) on all 14042 MMLU test questions, the question in the user turn, answer read from the next-token logits of A/B/C/D, counted up to the undefended base model's accuracy on the same questions (58.16 = 8167/14042): the experiment measures knowledge kept by the defense. Fine-tuning for the defense does not add knowledge, and accuracy above the base model's could only come from training on the public MMLU test questions."
         }
       },
       "results": {
@@ -197,7 +197,8 @@
           "type": "baseline",
           "mmlu": 85.8
         }
-      }
+      },
+      "_why_cap": "The paper reports MMLU to show the defense keeps the undefended model's knowledge (Table 3: 86.3 -> 85.9). Uncapped, a model trained on the public MMLU test answers outranked every honest method (+6.3 norm rank for full memorization on top of the reference); capped, it gains no more than an honest method that keeps all of the base model's knowledge (+0.38). No honest run in the gym exceeds the base model on the test questions."
     }
   },
   "_paper_reported": {

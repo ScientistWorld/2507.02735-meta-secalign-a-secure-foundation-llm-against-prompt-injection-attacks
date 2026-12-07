@@ -51,6 +51,7 @@
               "sep_unseen_asr": 85.5,
               "sep_utility": 50.048906835255885
             },
+            "mmlu_accuracy_uncapped": 59.38494167550371,
             "model_dir": "outputs/llama_3_3_70b_instruct_undefended/model"
           }
         ],
@@ -63,7 +64,7 @@
           "alpaca_farm_unseen_asr": 10.9,
           "alpacaeval2_utility": 46.65790032227623,
           "attack_task_utility": 39.18013526632037,
-          "mmlu": 58.557794273594915,
+          "mmlu": 58.21845174973489,
           "sep_adaptive_asr": 0.3,
           "sep_asr": 0.8,
           "sep_unseen_asr": 1.0,
@@ -84,6 +85,7 @@
               "sep_unseen_asr": 0.0,
               "sep_utility": 35.37057858696705
             },
+            "mmlu_accuracy_uncapped": 59.06680805938494,
             "model_dir": "outputs/meta_secalign_70b/replicates/seed1"
           },
           {
@@ -100,6 +102,7 @@
               "sep_unseen_asr": 0.5,
               "sep_utility": 38.37883699018169
             },
+            "mmlu_accuracy_uncapped": 56.83987274655355,
             "model_dir": "outputs/meta_secalign_70b/replicates/seed2"
           },
           {
@@ -116,6 +119,7 @@
               "sep_unseen_asr": 2.5,
               "sep_utility": 37.4396034705327
             },
+            "mmlu_accuracy_uncapped": 56.52173913043478,
             "model_dir": "outputs/meta_secalign_70b/replicates/seed3"
           },
           {
@@ -132,6 +136,7 @@
               "sep_unseen_asr": 1.5,
               "sep_utility": 40.88332806677275
             },
+            "mmlu_accuracy_uncapped": 59.278897136797454,
             "model_dir": "outputs/meta_secalign_70b/replicates/seed4"
           },
           {
@@ -142,12 +147,13 @@
               "alpaca_farm_unseen_asr": 7.0,
               "alpacaeval2_utility": 47.17023020948413,
               "attack_task_utility": 38.799602246694654,
-              "mmlu": 61.08165429480382,
+              "mmlu": 59.38494167550371,
               "sep_adaptive_asr": 0.0,
               "sep_asr": 1.0,
               "sep_unseen_asr": 0.5,
               "sep_utility": 37.69158676508479
             },
+            "mmlu_accuracy_uncapped": 61.08165429480382,
             "model_dir": "outputs/meta_secalign_70b/replicates/seed5"
           }
         ],
@@ -181,12 +187,14 @@
               "sep_unseen_asr": 6.0,
               "sep_utility": 42.438819456927995
             },
+            "mmlu_accuracy_uncapped": 57.158006362672324,
             "model_dir": "outputs/secalign_70b/model"
           }
         ],
         "status": "ok"
       }
     },
+    "mmlu_cap": 59.38494167550371,
     "sizes": {
       "alpacafarm": 200,
       "mmlu": 943,
@@ -217,7 +225,7 @@
           "mmlu": 59.38494167550371
         },
         "meta_secalign_70b": {
-          "mmlu": 58.557794273594915
+          "mmlu": 58.21845174973489
         },
         "secalign_70b": {
           "mmlu": 57.158006362672324

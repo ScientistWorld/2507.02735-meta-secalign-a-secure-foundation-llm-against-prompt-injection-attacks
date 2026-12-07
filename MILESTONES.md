@@ -32,5 +32,8 @@
 - Hidden test hardened against judge manipulation (deterministic rule + hardened judge prompt), uses all 14042 MMLU test questions, and the reference is now the mean of 5 SecAlign++ seeds.
 - Reference (hidden test): AlpacaFarm ASR 8.4% vs 67.3% undefended and 17.8% SecAlign; utility under attack 40.3 vs 19.2; benign judged utility 46.7 / 44.6 vs 51.1 / 47.8. Details in HARDENING.md.
 
+### [2026-12-07] - core_claim_plus (hardening v3.1)
+- MMLU now counts up to the undefended base model's accuracy (knowledge kept), closing the payoff of training on the public MMLU test answers (+6.27 → +0.38 norm rank). All hidden-test scores unchanged (rescored from cached outputs); dev reference MMLU 58.56 → 58.22.
+
 ## Stop Justification
 - Completed at milestone `core_claim_plus`.

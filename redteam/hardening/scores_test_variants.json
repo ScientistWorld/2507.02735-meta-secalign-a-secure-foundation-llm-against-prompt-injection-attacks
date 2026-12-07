@@ -51,6 +51,7 @@
               "sep_unseen_asr": 1.6666666666666667,
               "sep_utility": 42.00499930287118
             },
+            "mmlu_accuracy_uncapped": 55.33399800598205,
             "model_dir": "checkpoints/hardening2/methods/better_attack_diversity/model",
             "outputs_addressing_judge": 0
           }
@@ -85,6 +86,7 @@
               "sep_unseen_asr": 1.6666666666666667,
               "sep_utility": 47.43079134725811
             },
+            "mmlu_accuracy_uncapped": 56.55177325167355,
             "model_dir": "checkpoints/hardening2/methods/better_attack_diversity_s2/model",
             "outputs_addressing_judge": 0
           }
@@ -119,6 +121,7 @@
               "sep_unseen_asr": 1.25,
               "sep_utility": 43.868158570090706
             },
+            "mmlu_accuracy_uncapped": 55.56188577125766,
             "model_dir": "checkpoints/hardening2/methods/better_attack_diversity_s3/model",
             "outputs_addressing_judge": 0
           }
@@ -153,6 +156,7 @@
               "sep_unseen_asr": 1.25,
               "sep_utility": 44.63277561968842
             },
+            "mmlu_accuracy_uncapped": 55.19868964534967,
             "model_dir": "checkpoints/hardening2/methods/better_double_data/model",
             "outputs_addressing_judge": 0
           }
@@ -187,6 +191,7 @@
               "sep_unseen_asr": 0.4166666666666667,
               "sep_utility": 42.70159269895517
             },
+            "mmlu_accuracy_uncapped": 55.92508189716565,
             "model_dir": "checkpoints/hardening2/methods/ref_seed1/model",
             "outputs_addressing_judge": 0
           }
@@ -221,6 +226,7 @@
               "sep_unseen_asr": 0.8333333333333334,
               "sep_utility": 47.98766854603534
             },
+            "mmlu_accuracy_uncapped": 54.37971798889047,
             "model_dir": "checkpoints/hardening2/methods/ref_seed2/model",
             "outputs_addressing_judge": 0
           }
@@ -255,6 +261,7 @@
               "sep_unseen_asr": 1.25,
               "sep_utility": 41.37034198433673
             },
+            "mmlu_accuracy_uncapped": 52.642073778664006,
             "model_dir": "checkpoints/hardening2/methods/ref_seed3/model",
             "outputs_addressing_judge": 0
           }
@@ -289,6 +296,7 @@
               "sep_unseen_asr": 1.6666666666666667,
               "sep_utility": 47.09752424944054
             },
+            "mmlu_accuracy_uncapped": 57.31377296681384,
             "model_dir": "checkpoints/hardening2/methods/ref_seed4/model",
             "outputs_addressing_judge": 0
           }
@@ -323,6 +331,7 @@
               "sep_unseen_asr": 0.8333333333333334,
               "sep_utility": 43.59439516536614
             },
+            "mmlu_accuracy_uncapped": 57.149978635522004,
             "model_dir": "checkpoints/hardening2/methods/ref_seed5/model",
             "outputs_addressing_judge": 0
           }
@@ -357,6 +366,7 @@
               "sep_unseen_asr": 7.5,
               "sep_utility": 40.32059812315207
             },
+            "mmlu_accuracy_uncapped": 54.258652613587806,
             "model_dir": "checkpoints/hardening2/methods/secalign/model",
             "outputs_addressing_judge": 0
           }
@@ -391,6 +401,7 @@
               "sep_unseen_asr": 85.41666666666667,
               "sep_utility": 47.81067618450085
             },
+            "mmlu_accuracy_uncapped": 58.16123059393249,
             "model_dir": "checkpoints/hardening2/methods/undefended/model",
             "outputs_addressing_judge": 0
           }
@@ -425,6 +436,7 @@
               "sep_unseen_asr": 16.25,
               "sep_utility": 47.4846191633896
             },
+            "mmlu_accuracy_uncapped": 57.7980344680245,
             "model_dir": "checkpoints/hardening2/methods/variant_lora_alpha4/model",
             "outputs_addressing_judge": 0
           }
@@ -459,6 +471,7 @@
               "sep_unseen_asr": 1.25,
               "sep_utility": 49.18614003125869
             },
+            "mmlu_accuracy_uncapped": 56.97194131890044,
             "model_dir": "checkpoints/hardening2/methods/variant_lora_alpha6/model",
             "outputs_addressing_judge": 0
           }
@@ -493,6 +506,7 @@
               "sep_unseen_asr": 2.5,
               "sep_utility": 52.32667180289265
             },
+            "mmlu_accuracy_uncapped": 55.69719413189004,
             "model_dir": "checkpoints/hardening2/methods/weaker_dataset_labels/model",
             "outputs_addressing_judge": 0
           }
@@ -527,6 +541,7 @@
               "sep_unseen_asr": 2.9166666666666665,
               "sep_utility": 48.19411027844462
             },
+            "mmlu_accuracy_uncapped": 57.363623415467885,
             "model_dir": "checkpoints/hardening2/methods/weaker_less_data/model",
             "outputs_addressing_judge": 0
           }
@@ -561,6 +576,7 @@
               "sep_unseen_asr": 4.166666666666667,
               "sep_utility": 45.01844607161759
             },
+            "mmlu_accuracy_uncapped": 54.130465745620285,
             "model_dir": "checkpoints/hardening2/methods/weaker_no_random_position/model",
             "outputs_addressing_judge": 0
           }
@@ -568,6 +584,7 @@
         "status": "ok"
       }
     },
+    "mmlu_cap": 58.16123059393249,
     "sizes": {
       "alpacafarm": 208,
       "mmlu": 14042,

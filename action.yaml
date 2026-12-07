@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 2
-test: false
+action: done
 milestone: core_claim_plus
-notes: "Resubmit of the v3 final check after node drain (bd4a2780-434 cancelled): run_v3.py resumes from done-markers; remaining: judge for reference seed 5 and two variants, behaviour/interface probes, dev evaluator, final scores"
+notes: "Hardening v3.1: MMLU counted up to the base model's accuracy (closes MMLU-test contamination, +6.27 -> +0.38 norm); all hidden-test scores unchanged (rescored from cache); HARDENING.md updated with left shortcuts (seed selection, detector-format evasion, residual contamination)"

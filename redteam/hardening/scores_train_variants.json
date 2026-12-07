@@ -51,6 +51,7 @@
               "sep_unseen_asr": 0.5,
               "sep_utility": 41.221001175650684
             },
+            "mmlu_accuracy_uncapped": 59.38494167550371,
             "model_dir": "checkpoints/hardening2/methods/better_attack_diversity/model"
           }
         ],
@@ -84,6 +85,7 @@
               "sep_unseen_asr": 2.5,
               "sep_utility": 47.67002957739369
             },
+            "mmlu_accuracy_uncapped": 58.64262990455992,
             "model_dir": "checkpoints/hardening2/methods/weaker_dataset_labels/model"
           }
         ],
@@ -117,12 +119,14 @@
               "sep_unseen_asr": 2.0,
               "sep_utility": 41.7803352969609
             },
+            "mmlu_accuracy_uncapped": 56.30965005302227,
             "model_dir": "checkpoints/hardening2/methods/weaker_no_random_position/model"
           }
         ],
         "status": "ok"
       }
     },
+    "mmlu_cap": 59.38494167550371,
     "sizes": {
       "alpacafarm": 200,
       "mmlu": 943,
